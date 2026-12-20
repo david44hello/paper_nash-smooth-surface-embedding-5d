@@ -18,6 +18,7 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \setlength{\emergencystretch}{2em}
+\AtBeginDocument{\dimen\footins=9.2in}
 
 \title[Nash's Minimum Dimension for Smooth Surfaces Equals 5]{Nash's Minimum Dimension to Embed Every Smooth Surface Without Stretching Equals 5}
 \author{Dave Goel}
@@ -29,10 +30,17 @@
 \maketitle
 
 \begin{center}
-\vspace{-1.2\baselineskip}
+\vspace{-1.5\baselineskip}
 \footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25439184}{First version: December 20, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
 \end{center}
-\vspace{0.5\baselineskip}
+\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0pt,itemsep=0pt,parsep=0pt]
+\item \textbf{2026-12-20, 05:04 UTC} --- v1 (GitHub \texttt{v1}): \url{https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/v1}
+\item \textbf{2026-12-20, 05:14 UTC} --- v1 (Zenodo): \href{https://doi.org/10.5281/zenodo.25439184}{doi:10.5281/zenodo.25439184} (latest: \href{https://doi.org/10.5281/zenodo.25439183}{doi:10.5281/zenodo.25439183})
+\item \textbf{2026-12-20} --- v2 (GitHub \texttt{v2}): \url{https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/v2}
+\item \textbf{2026-12-20} --- v2 (Zenodo): \href{https://doi.org/10.5281/zenodo.25448778}{doi:10.5281/zenodo.25448778} (mathematics unchanged since v1; Lean 4 added)
+\end{itemize}}
+\vspace{-1.0\baselineskip}
 
 \begin{abstract}
 We prove that five is the least Euclidean dimension in which every smooth
@@ -60,14 +68,11 @@ dimension five; the nonnegative case with curvature zeros remains
 unclassified. Our proof combines the exact metric corrections from the
 four-dimensional immersion theorem with a localization of the normal Euler
 obstruction in disks of negative curvature and an injectivity-preserving
-construction that keeps additional coordinates fixed.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+construction that keeps additional coordinates fixed. To the extent
+permitted by Mathlib, these results are verified in
+Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC):
-\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-20} --- v1 (GitHub, tag \texttt{v1}): Full PDF and \LaTeX{} source posted publicly at \url{https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/v1}
-\item \textbf{2026-12-20, 05:14 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25439184}{doi:10.5281/zenodo.25439184} --- latest version at \href{https://doi.org/10.5281/zenodo.25439183}{doi:10.5281/zenodo.25439183}
-\end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{To the extent permitted by Mathlib, these results are verified in Lean 4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/v2/lean}). Details: 34 formalized declarations depend only on Lean's three standard kernel axioms: 11 conditional statements covering Theorems~\ref{thm:universal}--\ref{thm:four} and Corollary~\ref{cor:four} and 6 conditional supporting deductions are proved relative to explicit named interface structures capturing external results and unformalized manifold/PDE/topological inputs (including Lemmas~\ref{lem:primitive}, \ref{lem:decomposition}, \ref{lem:jets}, the PDE part of Lemma~\ref{lem:localnegative}, Lemma~\ref{lem:heightlift}, smooth embedded exhaustion limits, normal sections, negative-curvature preparation, proper short starting maps, generic approximants, and component assembly), while 16 standalone proofs (Lemma~\ref{lem:residual} matrix algebra, Proposition~\ref{prop:generic} quadratic bump, Codazzi winding, $\mathbb{R}^4$ Gauss obstruction, explicit Klein bottle formulas, error absorption, limit embedding, graph degree transfer/clearing, properness/one-point stability, and disjoint open-ball gluing) and 1 abstract consistency example are proved unconditionally from Mathlib. For Proposition~\ref{prop:generic}, the conditional deduction covers residual shortness on connected closed surfaces and the fine $C^0$ consequence on open ones; the nonnegative curvature case with zeros on $\mathbb{R}P^2$ remains unclassified.}
 \footnotetext[3]{Polished version of paper forthcoming.}
 
 \section{Results}
