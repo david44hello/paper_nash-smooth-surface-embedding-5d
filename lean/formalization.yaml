@@ -1,0 +1,258 @@
+version: v0.4
+project:
+  name: >-
+    Smooth isometric embeddings of surfaces in dimensions four and five
+  description: >-
+    Five compared theorems on smooth isometric embeddings of Riemannian surfaces without boundary. (1) Every
+    smooth Riemannian surface embeds smoothly and isometrically in R^5, and no smaller dimension works for all
+    of them. For m >= 5 every distance-nonincreasing map of a closed surface into R^m is a uniform limit of
+    smooth isometric embeddings, and every proper smooth strictly short map of an open surface is approximated
+    by proper ones within any positive continuous function. (2) The lower bound is also stated alone. (3) A
+    smooth strictly short embedding of a connected surface in R^4 is approximated by smooth isometric
+    embeddings if the surface is open, or closed with normal Euler number zero, or has negative curvature
+    somewhere; on closed surfaces they are isotopic to it. (4) Consequences: every connected open surface
+    embeds isometrically in R^4 with bounded image and with an extension to an embedding of the one-point
+    compactification, and properly if it is complete; every connected closed surface other than the
+    projective plane embeds isometrically in R^4, and so does the projective plane if the curvature is
+    negative somewhere; for every connected closed surface whose curvature is negative somewhere, every
+    smooth isotopy class of embeddings in R^4 contains an isometric embedding. (5) A metric of positive curvature on the projective plane does not.
+    The theorems assume named results from the literature, which are stated in the challenge as hypotheses.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.DG, math.GT]
+  msc2020: [53C42, 53A05, 57R40]
+sources:
+- title: "Nash's Minimum Dimension to Embed Every Smooth Surface Without Stretching Equals 5"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25439183
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25439183
+  relationship: formalizes
+  note: >-
+    Preprint, December 20, 2026. The formalization follows version 2 (doi:10.5281/zenodo.25448778). It covers
+    Theorems 1.1 and 1.2, Corollary 1.3, and all numbered lemmas and propositions.
+- title: "Smooth isometric immersions of closed surfaces into Euclidean four-space"
+  authors: [OpenAI]
+  id: "https://github.com/openai/math/blob/main/preprints/Smooth-isometric-immersions-of-closed-surfaces-into-Euclidean-four-space-September-23-2026/paper.pdf"
+  type: paper
+  location: https://github.com/openai/math/blob/main/preprints/Smooth-isometric-immersions-of-closed-surfaces-into-Euclidean-four-space-September-23-2026/paper.pdf
+  relationship: other
+  note: >-
+    Preprint, September 23, 2026. Lemma 2.2 with Proposition 4.1 is the hypothesis
+    SmallIncrement. The setting of Proposition 5.1 is used in ExactCorrection. Lemma 7.2 is
+    proved in the library.
+- title: "A smooth isometric embedding of the complete hyperbolic plane in Euclidean four-space"
+  authors: [P. Wu, Q. Peng]
+  id: 10.5281/zenodo.24865385
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24865385
+  relationship: other
+  note: >-
+    Preprint, version 2.0.0, December 6, 2026. Formula (2.3) with the hypotheses of Section 2.1
+    is the hypothesis ExactCorrection.
+- title: "Riemannian Geometry"
+  authors: [M. P. do Carmo]
+  id: 10.1007/978-1-4757-2201-7
+  type: book
+  location: https://doi.org/10.1007/978-1-4757-2201-7
+  relationship: other
+  note: >-
+    Birkhäuser, 1992. Chapter 3, geodesic normal coordinates with the Gauss lemma, is the
+    hypothesis NormalCoordinates.
+- title: "Pseudodifferential Operators and Nonlinear PDE"
+  authors: [M. E. Taylor]
+  id: 10.1007/978-1-4612-0431-2
+  type: book
+  location: https://doi.org/10.1007/978-1-4612-0431-2
+  relationship: other
+  note: >-
+    Birkhäuser, 1991. Section 5.1, Theorem 5.1.B and Propositions 5.1.C to 5.1.E, gives the
+    hypotheses HyperbolicExistence, HyperbolicUniqueness and HyperbolicContinuation.
+- title: "Proof of a conjecture of Whitney"
+  authors: [W. S. Massey]
+  id: 10.2140/pjm.1969.31.143
+  type: paper
+  location: https://doi.org/10.2140/pjm.1969.31.143
+  relationship: other
+  note: >-
+    Pacific J. Math. 31 (1969), 143-156. The case of the projective plane is the hypothesis
+    MasseyProjectivePlane.
+- title: "Differential Topology"
+  authors: [M. W. Hirsch]
+  id: 10.1007/978-1-4684-9449-5
+  type: book
+  location: https://doi.org/10.1007/978-1-4684-9449-5
+  relationship: other
+  note: >-
+    Springer, 1976. Chapter 6, Theorem 1.2, is the density of Morse functions in the hypothesis
+    MorseDensity. Chapter 9, the classification of closed surfaces, is part of the hypothesis
+    NonnegativelyCurvedSurfaces.
+- title: "Stable Mappings and Their Singularities"
+  authors: [M. Golubitsky, V. Guillemin]
+  id: 10.1007/978-1-4615-7904-5
+  type: book
+  location: https://doi.org/10.1007/978-1-4615-7904-5
+  relationship: other
+  note: >-
+    Springer, 1973. Chapter II, Theorem 4.13 and Proposition 6.13, gives distinct critical
+    values in the hypothesis MorseDensity.
+- title: "Introduction to Riemannian Manifolds"
+  authors: [J. M. Lee]
+  id: 10.1007/978-3-319-91755-9
+  type: book
+  location: https://doi.org/10.1007/978-3-319-91755-9
+  relationship: other
+  note: >-
+    Springer, second edition, 2018. Chapter 9, the Gauss-Bonnet theorem, is part of the
+    hypothesis NonnegativelyCurvedSurfaces.
+- title: "The self-intersections of a smooth n-manifold in 2n-space"
+  authors: [H. Whitney]
+  id: 10.2307/1969265
+  type: paper
+  location: https://doi.org/10.2307/1969265
+  relationship: other
+  note: >-
+    Ann. of Math. 45 (1944), 220-246. The case of connected closed surfaces is the
+    hypothesis WhitneyClosedSurfaces.
+- title: "Ueber den Begriff der vollständigen differentialgeometrischen Fläche"
+  authors: [H. Hopf, W. Rinow]
+  id: 10.1007/BF01601813
+  type: paper
+  location: https://doi.org/10.1007/BF01601813
+  relationship: other
+  note: >-
+    Comment. Math. Helv. 3 (1931), 209-225. Closed balls in a complete connected surface are
+    compact. This is the hypothesis HopfRinow.
+- title: "Smooth approximation of Lipschitz functions on Riemannian manifolds"
+  authors: [D. Azagra, J. Ferrera, F. López-Mesas, Y. Rangel]
+  id: 10.1016/j.jmaa.2006.03.088
+  type: paper
+  location: https://doi.org/10.1016/j.jmaa.2006.03.088
+  relationship: other
+  note: >-
+    J. Math. Anal. Appl. 326 (2007), 1370-1378. Theorem 1, for surfaces and a constant error, is
+    the hypothesis LipschitzSmoothing.
+- title: "Smooth isometric embeddings of punctured surfaces and proper embeddings of Hadamard surfaces in Euclidean four-space"
+  authors: [P. Wu, Q. Peng]
+  id: 10.5281/zenodo.24866148
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24866148
+  relationship: background
+  note: >-
+    Preprint, version 1.0.0, December 6, 2026. The paper adapts its projection argument and its
+    treatment of cutoff errors. Not a hypothesis.
+- title: "The imbedding problem for Riemannian manifolds"
+  authors: [J. Nash]
+  id: 10.2307/1969989
+  type: paper
+  location: https://doi.org/10.2307/1969989
+  relationship: background
+  note: >-
+    Ann. of Math. 63 (1956), 20-63. Smooth isometric embeddings in higher dimensions.
+- title: "Embeddings and immersions in Riemannian geometry"
+  authors: [M. L. Gromov, V. A. Rokhlin]
+  id: 10.1070/RM1970v025n05ABEH003801
+  type: paper
+  location: https://doi.org/10.1070/RM1970v025n05ABEH003801
+  relationship: background
+  note: >-
+    Russian Math. Surveys 25 (1970), 1-57. Appendix 4 has the obstruction for positive curvature
+    on the projective plane.
+related_formalizations:
+- id: https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/0119a6e6b4a17e3b39291e5dbe4438f8d72fbed3/lean
+  relationship: other
+  note: >-
+    The Lean files published with version 2 of the same paper. They derive the main statements from
+    structures that contain steps of the paper as data. The present library is separate and reuses no
+    declaration of them. It proves these steps for Mathlib's manifolds and metrics, and assumes only
+    results of the literature.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Smooth isometric embeddings of surfaces in dimensions four and five
+  abstract: >-
+    Machine-checked proofs, from named results of the literature, that five is the least dimension in
+    which every smooth Riemannian surface without boundary embeds smoothly and isometrically. In
+    every dimension at least five, distance-nonincreasing maps of closed surfaces and proper smooth
+    strictly short maps of open surfaces are approximated by isometric embeddings, which are proper on
+    open surfaces. In dimension four, strictly short
+    embeddings of connected surfaces are approximated by isometric ones on open surfaces, for normal
+    Euler number zero, and when the curvature is negative somewhere. Hence every connected surface
+    embeds isometrically in dimension four, except possibly a projective plane of nonnegative
+    curvature, and a projective plane of positive curvature does not.
+status:
+  completeness: complete
+  scope: >-
+    The five compared theorems state both main theorems and the corollary of the paper, and the obstruction
+    that its abstract calls classical. The library also proves every numbered lemma and proposition, some of
+    them from named results. They are not compared. Lemma 2.4, Lemma 2.5, Lemma 3.2, Proposition 4.4 for
+    open surfaces and the statements on the normal Euler number are proved in slightly narrower forms that
+    suffice. CLAIM_MAP.tsv and AUDIT_NOTES.md list the differences.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: Written with the help of AI.
+fidelity:
+  divergences: >-
+    The compared statements are those of the paper. The named results are hypotheses of the theorems.
+    SmallIncrement and ExactCorrection are stated for families with a parameter that tends to zero, with
+    bounds in every chart on compact sets, which follows from the uniform statements of the sources.
+    Several proofs differ from the printed ones. The velocity loops have an explicit formula. The normal
+    Euler number is a signed count of zeros of a normal field. The library finds a field with an even count
+    through double points instead of characteristic classes, and it does not prove that all fields give the
+    same count. Normal fields are extended by moving zeros
+    in disks instead of triangulations. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    The statements were compared with the paper, and the proofs were checked with Lean's kernel and lake
+    comparator.
+alignment:
+  namespace: SurfaceEmbedding
+  statements:
+  - source: "Theorem 1.1, both sentences and parts (1) and (2)."
+    lean: SurfaceEmbedding.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, second sentence, from Massey's theorem alone."
+    lean: SurfaceEmbedding.theorem_1_1_optimal
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, the three cases and the isotopy on closed surfaces."
+    lean: SurfaceEmbedding.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.3, all four sentences."
+    lean: SurfaceEmbedding.corollary_1_3
+    module: RegistryChallenge
+    status: proved
+  - source: "The classical obstruction for positive curvature on the projective plane, from the abstract and Section 1."
+    lean: SurfaceEmbedding.projective_plane_positive_curvature
+    module: RegistryChallenge
+    status: proved

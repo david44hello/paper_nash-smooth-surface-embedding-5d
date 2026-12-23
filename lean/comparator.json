@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "SurfaceEmbedding.theorem_1_1",
+    "SurfaceEmbedding.theorem_1_1_optimal",
+    "SurfaceEmbedding.theorem_1_2",
+    "SurfaceEmbedding.corollary_1_3",
+    "SurfaceEmbedding.projective_plane_positive_curvature"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
