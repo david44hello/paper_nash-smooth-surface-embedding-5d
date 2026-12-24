@@ -1,5 +1,18 @@
 # Lean 4 formalization: Nash's Minimum Dimension to Embed Every Smooth Surface Without Stretching Equals 5
 
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-22-000186](https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000186&version=1).**
+
+All three main theorems of the paper are proved, given 12 cited theorems from the literature.
+
+| Check | What it tells you | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+| Comparator | the five theorems that are proved are exactly the ones stated in [RegistryChallenge.lean](RegistryChallenge.lean), with only Lean's three standard axioms | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again ([public log](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51110067122)) | registered December 22, 2026 |
+<!-- LIVE-LINKS-END -->
+
 This folder proves the three main theorems of the paper. The statements are about smooth surfaces, Riemannian metrics and isometric embeddings as Mathlib defines them.
 
 - **Theorem 1.1** (five is the least dimension, with approximation on closed and open surfaces): proved from named results.
