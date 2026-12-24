@@ -1,0 +1,2176 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,xurl}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Every Surface Except the Projective Plane Embeds Smoothly in Four Dimensions Without Stretching or Shrinking},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Correction Theorem}
+\newtheorem{question}[theorem]{Open Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\definecolor{embno}{HTML}{FCA5A5}
+\definecolor{embopen}{HTML}{BCC7D6}
+\definecolor{embwon}{HTML}{34C98A}
+\definecolor{embyes}{HTML}{D1FAE5}
+\definecolor{embnew}{HTML}{15803D}
+\definecolor{embnotext}{HTML}{7F1D1D}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\dimen\footins=9.2in}
+
+\title[Isometric Embeddings of Surfaces in Four Dimensions]{Every Surface Except the Projective Plane\\ Embeds Smoothly in Four Dimensions\\ Without Stretching or Shrinking}
+\author{Dave Goel}
+\subjclass[2020]{Primary 53C42; Secondary 53C21, 53A05, 57R40}
+\keywords{isometric embedding, Nash embedding theorem, Riemannian surfaces, normal Euler number, Euclidean five-space, four-dimensional embeddings}
+
+\raggedbottom
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.5\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25439184}{December 20, 2026, 05:14 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/PRQHV.DYASZ}{mathpreprints.org/PRQHV.DYASZ}
+\end{center}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/PRQHV.DYASZ}{mathpreprints.org/PRQHV.DYASZ} and \href{https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0pt,itemsep=0pt,parsep=0pt]
+\item \textbf{2026-12-20, 05:14 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25439184}{doi:10.5281/zenodo.25439184} (latest \href{https://doi.org/10.5281/zenodo.25439183}{25439183}) \textperiodcentered{} \href{https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/v1}{GitHub v1}
+\item \textbf{2026-12-20, 12:09 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25448778}{doi:10.5281/zenodo.25448778} \textperiodcentered{} \href{https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 03:35 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25548884}{doi:10.5281/zenodo.25548884} \textperiodcentered{} \href{https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/v3}{GitHub v3}
+\item \textbf{2026-12-24, 18:00 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25607909}{doi:10.5281/zenodo.25607909} \textperiodcentered{} \href{https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/v4}{GitHub v4}
+\end{itemize}}
+\vspace{-1.0\baselineskip}
+
+\begin{abstract}
+Can every smooth Riemannian surface be embedded smoothly and isometrically in
+Euclidean four-space? We prove that the answer is yes for every connected surface, compact or
+not, other than the projective plane, and that four is the least such dimension.
+It is yes for the projective plane as well if the curvature is negative somewhere. By a
+theorem of Gromov and Rokhlin it is no if the curvature is positive everywhere. Together with a recent theorem of OpenAI on closed surfaces, this
+also answers a question of Gromov from 2000: every smooth Riemannian surface has a
+smooth isometric immersion in four-space. In dimension five and higher every
+Riemannian surface embeds, and every distance-nonincreasing map of a closed surface is
+a uniform limit of such embeddings. We start from an embedding that shortens all paths,
+and we add the missing length in steps that create no self-intersection. The steps need a
+unit normal field. Where the topology forbids one, we leave it undefined at finitely many
+points of negative curvature.\footnotemark[2]
+\end{abstract}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{\raggedright Lean 4 source: \url{https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/main/lean}}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+Can every smooth Riemannian surface be embedded smoothly and isometrically in
+$\mathbb R^4$? An isometric embedding places the surface in a Euclidean space so that
+every path on it keeps its length. The question is the global isometric embedding problem in
+Ghomi's list of open problems, where it is attributed to Yau and Gromov
+\cite[Problem~1.8]{Ghomi}. The answer is no for a
+projective plane of positive curvature, as Gromov and Rokhlin showed in 1970
+\cite[Appendix~4]{GR}. We prove that it is yes for every connected surface other than the
+projective plane, and also for a projective plane whose curvature is negative somewhere.
+For closed orientable surfaces this is due to Kitamura \cite{Kitamura}, and for closed
+surfaces of even Euler characteristic, with or without finitely many points removed, to Wu
+and Peng \cite{WP}. What remains is a projective plane whose curvature is nonnegative and vanishes
+at some point. We settle a part of this case in Section~\ref{sec:flat}.
+
+The answer depends on how smooth the map has to be. If we ask for only one
+continuous derivative, then every closed surface embeds isometrically in
+$\mathbb R^4$, and every orientable one even in $\mathbb R^3$, by theorems of
+Nash and Kuiper \cite{NashC,Kuiper}. From two derivatives on, the Gauss equation
+ties the map to the curvature of the metric, and much less is possible. In this
+paper all isometric embeddings and immersions are smooth.
+
+Nash proved in 1956 that some dimension always suffices \cite{Nash}, and for
+compact surfaces his theorem gives~$17$. Later work of Gromov, Rokhlin and
+G\"unther lowered this number to~$10$, including for noncompact surfaces
+\cite{GR,GromovPDR,Gunther}. For compact surfaces Gromov reached~$5$
+\cite[p.~298]{GromovPDR}. The number five is sharp there, because of the projective
+plane.
+
+Gromov's own question was about immersions. In 2000 he wrote
+\cite[\S I, Remark~(d)]{GromovSQ}: ``It is unknown if
+every surface with a $C^\infty$-smooth Riemannian metric can be isometrically
+$C^\infty$-immersed into $\mathbb R^4$.'' The conjecture that this is possible
+goes back to Chern, for every surface according to D'Ambra
+\cite[p.~17]{DAmbra}, and perhaps only for compact surfaces according to Gromov
+\cite[\S1.2]{GromovNash}. In September 2026 OpenAI proved that every closed surface has such an immersion \cite{OAI}. An
+immersed surface may pass through itself. The embeddings of Kitamura and of Wu and Peng
+followed within three months. Wu and Peng also made the embedding proper for complete
+simply connected surfaces of nonpositive curvature \cite{WPplane,WP}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.28cm,y=0.5cm,font=\small]
+\newcommand{\panelframe}{%
+  \fill[embyes] (-0.5,3) rectangle (6.5,10.8);
+  \fill[embyes] (8,3) rectangle (10.6,10.8);
+  \fill[embno] (-0.5,3) rectangle (6.5,4);
+  \fill[embno] (0.5,3) rectangle (1.5,5);
+  \fill[embno] (8,3) rectangle (10.6,4);}
+\newcommand{\panelaxes}{%
+  \draw (-0.5,3) -- (6.5,3) (8,3) -- (10.6,3) (-0.5,3) -- (-0.5,10.8);
+  \foreach \mm in {3,...,10} {\draw (-0.5,\mm) -- (-0.6,\mm) node[left] {$\mm$};}
+  \foreach \xx/\lab in {0/2,1/1,2/0,3/-1,4/-2,5/-3,6/-4} {\draw (\xx,3) -- (\xx,2.8) node[below] {$\lab$};}
+  \node at (7.0,6.9) {$\cdots$};
+  \draw (8.65,3) -- (8.65,2.8) node[below,align=center,font=\footnotesize] {punctured,\\$\chi$ even};
+  \draw (9.95,3) -- (9.95,2.8) node[below,align=center,font=\footnotesize] {all\\others};
+  \node[below] at (3,1.0) {closed surfaces, by Euler characteristic $\chi$};
+  \node[below] at (9.3,1.0) {open surfaces};
+  \node[embnew] at (3,10) {every metric embeds};
+  \node[embnotext] at (3,3.5) {$3$ does not suffice};
+  \node[embnotext] at (9.3,3.5) {$3$ does not suffice};}
+\begin{scope}[yshift=6.3cm]
+\panelframe
+\foreach \xx in {3,5} {\fill[embopen] (\xx-0.5,4) rectangle (\xx+0.5,5);}
+\fill[embopen] (9.3,4) rectangle (10.6,10);
+\draw[line width=1.5pt] (-0.5,4) -- (0.5,4) -- (0.5,5) -- (1.5,5) -- (1.5,4) -- (2.5,4) (3.5,4) -- (4.5,4) (5.5,4) -- (6.5,4);
+\foreach \xx in {3,5} {\draw[dashed,line width=0.9pt] (\xx-0.5,4) rectangle (\xx+0.5,5);}
+\draw[dashed,line width=0.9pt] (9.3,4) rectangle (10.6,10);
+\draw[line width=1.5pt] (8,4) -- (9.3,4);
+\panelaxes
+\node[right] at (-0.6,11.5) {\textbf{(a) Previous results}};
+\node[rotate=90] at (9.95,7) {unknown: $4$ to $10$};
+\node[align=center] (unk) at (4,7.6) {unknown: $4$ or $5$};
+\draw[->] (unk.south) -- (3.05,5.15);
+\draw[->] (unk.south) -- (4.95,5.15);
+\node[align=center] (rp) at (1,7.3) {projective\\plane: $5$};
+\draw[->] (rp.south) -- (1,5.15);
+\end{scope}
+\begin{scope}
+\panelframe
+\foreach \xx in {3,5} {\fill[embwon] (\xx-0.5,4) rectangle (\xx+0.5,5);}
+\fill[embwon] (9.3,4) rectangle (10.6,10);
+\draw[line width=1.5pt] (-0.5,4) -- (0.5,4) -- (0.5,5) -- (1.5,5) -- (1.5,4) -- (2.5,4) (3.5,4) -- (4.5,4) (5.5,4) -- (6.5,4);
+\draw[embnew,line width=3.2pt] (2.5,4) -- (3.5,4) (4.5,4) -- (5.5,4) (9.3,4) -- (10.6,4);
+\draw[line width=1.5pt] (8,4) -- (9.3,4);
+\panelaxes
+\node[right] at (-0.6,11.5) {\textbf{(b) This paper}};
+\node[align=center] (rp) at (1,7.3) {projective\\plane: $5$};
+\draw[->] (rp.south) -- (1,5.15);
+\node[align=center] (new) at (4,7.6) {new: $4$ suffices};
+\draw[->,embnew,thick] (new.south) -- (3.05,5.15);
+\draw[->,embnew,thick] (new.south) -- (4.95,5.15);
+\node[rotate=90] at (9.95,7) {new: $4$ suffices};
+\end{scope}
+\node[rotate=90] at (-1.35,6.9) {dimension $m$};
+\begin{scope}[yshift=6.3cm]\node[rotate=90] at (-1.35,6.9) {dimension $m$};\end{scope}
+\end{tikzpicture}
+\caption{The least dimension $m$ such that every smooth metric on a given
+connected surface has a smooth isometric embedding in $\mathbb R^m$ (thick
+line). Above the line every metric embeds, and below it some metric does not. In
+the grey regions of~(a) the answer was not known. The dark green regions of~(b) are
+new. A punctured surface is a closed
+surface with finitely many points removed, and $\chi$ is the Euler characteristic of
+that closed surface. The text names the sources of the values in~(a). For a projective
+plane whose curvature is negative somewhere, dimension~$4$ suffices as well.}
+\label{fig:known}
+\end{figure}
+
+Our main result is the following.
+
+\begin{theoremA}
+Let $(M,g)$ be a connected smooth Riemannian surface without boundary, compact or
+not. If $M$ is diffeomorphic to the projective plane, suppose that its Gaussian
+curvature is negative at some point. Then $(M,g)$ has a smooth isometric
+embedding in $\mathbb R^4$.
+\end{theoremA}
+
+Figure~\ref{fig:known} compares this with what was known. For noncompact
+surfaces we assume nothing about completeness, curvature or topology. Wu and
+Peng had already treated closed surfaces of even Euler characteristic with finitely many
+points removed, for an arbitrary metric. Theorem~A covers all
+other open surfaces as well: those of infinite genus or with infinitely many
+ends, and the closed surfaces of odd Euler characteristic with finitely many points
+removed, such as the open M\"obius band. For these we know of no earlier proof that some
+dimension below~$10$ always suffices. When the metric is complete, we also make
+the embedding proper (Corollary~\ref{cor:four}).
+
+We combine Theorem~A with the theorem of OpenAI for closed surfaces and obtain
+the answer to Gromov's question: every smooth Riemannian surface has a smooth
+isometric immersion in $\mathbb R^4$.
+
+The number four cannot be lowered for any surface. Nadirashvili and Yuan
+constructed a smooth metric on a disk such that no neighborhood of the center
+has a smooth isometric embedding in $\mathbb R^3$
+\cite[Theorem~1.1]{NadirashviliYuan}. Every surface carries a smooth metric
+that agrees with this one near a point, and with that metric it has no smooth
+isometric immersion in $\mathbb R^3$. So for every connected surface other than
+the projective plane, four is the least dimension that suffices for all smooth
+metrics. For the projective plane it is five.
+
+What remains in $\mathbb R^4$ is a projective plane whose curvature is nonnegative and
+vanishes somewhere. Here it matters how many zeros the curvature has. If there is only one, and
+the curvature has a nondegenerate minimum there, then the projective plane does not embed
+(Proposition~\ref{prop:onezero}). With two such zeros it can embed
+(Proposition~\ref{prop:twozeros}).
+
+\subsection{Statements}
+We work with smooth, second countable surfaces without boundary.
+Closed means compact, and open means that every component is noncompact.
+Let $\delta_m$ be the Euclidean metric on $\mathbb R^m$. An isometric embedding
+of $(M,g)$ is a smooth map $f:M\to\mathbb R^m$ with $f^*\delta_m=g$ that is a
+homeomorphism onto its image. So every path keeps its length, while the straight
+distance in $\mathbb R^m$ between two points of the surface may be shorter.
+
+A smooth map $f$ into $\mathbb R^m$ is strictly short if $g-f^*\delta_m$ is
+positive definite. A map $f$, smooth or not, is distance-nonincreasing if
+$|f(p)-f(q)|$ is at most the distance from $p$ to $q$ in $(M,g)$, which we
+take to be infinite if $p$ and $q$ lie in different components. Every strictly
+short map has this property.
+
+The normal Euler number of an embedded closed surface in $\mathbb R^4$ is the
+number of zeros of a generic normal field, counted with signs. The signs still make sense on a surface that is not orientable, because $\mathbb R^4$ is
+oriented (Section~\ref{sec:core}).
+
+The next two theorems say more: near a given short map there is an isometric
+embedding. In dimension five and higher this holds for all such maps, provided that on an
+open surface they are proper and strictly short. In dimension four it holds
+for strictly short embeddings under one of three conditions.
+
+\begin{theorem}\label{thm:universal}
+Every Riemannian surface admits a smooth isometric embedding in
+$\mathbb R^5$. No smaller dimension works for all surfaces, even
+among connected closed surfaces. More precisely, for $m\ge5$:
+\begin{enumerate}
+\item On a closed surface every distance-nonincreasing map into
+$\mathbb R^m$ is uniformly approximable by smooth isometric embeddings.
+\item On an open surface every proper smooth strictly short map into
+$\mathbb R^m$ admits such approximations by proper embeddings with
+error smaller than any prescribed positive continuous function.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:four}
+Let $M$ be connected and let $f_0:(M,g)\to\mathbb R^4$ be a smooth
+strictly short embedding. Suppose at least one of the following holds:
+\begin{enumerate}
+\item $M$ is open,
+\item $M$ is closed and the normal Euler number of $f_0$ is zero,
+\item $K_g(p)<0$ at some $p\in M$.
+\end{enumerate}
+For each continuous $\eta:M\to(0,\infty)$ there is a smooth
+isometric embedding $f:M\to\mathbb R^4$ with $|f-f_0|<\eta$.
+If $M$ is closed we may require $f$ to be smoothly isotopic to $f_0$.
+\end{theorem}
+
+\begin{corollary}\label{cor:four}
+Every connected open Riemannian surface has a bounded smooth isometric
+embedding into $\mathbb R^4$ extending to a topological embedding of its
+one-point compactification. If complete it also has a proper smooth
+isometric embedding into $\mathbb R^4$.
+Every connected closed Riemannian surface other than the real
+projective plane embeds smoothly and isometrically in $\mathbb R^4$.
+On a connected closed surface with curvature negative somewhere,
+every smooth isotopy class of embeddings in $\mathbb R^4$ contains a smooth
+isometric embedding. This includes the projective plane.
+\end{corollary}
+
+Theorem~A is contained in Corollary~\ref{cor:four}.
+
+For closed surfaces, the existence of an embedding in $\mathbb R^5$ is
+Gromov's theorem, and the lower bound is due to Gromov and Rokhlin. In
+Theorem~\ref{thm:universal} we give a different proof of existence, which
+also applies to open surfaces and yields the approximation. Nash and Kuiper
+proved such approximation theorems for $C^1$ maps \cite{NashC,Kuiper}. For smooth
+maps and $m\ge14$, Gromov and Rokhlin stated one for strictly short immersions in
+1970 \cite[1.3.17]{GR}. Our proof works in every dimension $m\ge5$. The condition in
+part~(1) is necessary, since a uniform limit of isometric embeddings never
+increases distances. A surface with both compact and noncompact components is
+covered by the first sentence of the theorem.
+
+We now describe the cases that Theorem~\ref{thm:four} leaves out. If none of its three
+conditions holds, then $M$ is closed, its curvature is nonnegative and the
+normal Euler number of $f_0$ is not zero. By the Gauss--Bonnet theorem and
+Massey's theorem on normal Euler numbers \cite{Massey}, $M$ is then a
+projective plane of nonnegative curvature, or a flat Klein bottle whose
+embedding $f_0$ has normal Euler number $\pm4$. We return to the projective plane
+in Section~\ref{sec:flat} and to the Klein bottle in
+Section~\ref{sec:discussion}.
+
+\subsection{What we use and what we add}
+The proof rests on a construction of OpenAI \cite{OAI}. It
+starts with a short immersion $F$ of a closed surface in $\mathbb R^4$ and adds
+the missing part of the metric in finitely many steps. In one step it chooses a
+coordinate function $x$ on a disk and a smooth function $a\ge0$ that vanishes
+outside the disk, and it replaces $F$ by an immersion with the metric
+\[
+ F^*\delta_4+a^2\,dx^2
+\]
+exactly. We state this step as the Correction Theorem in Section~\ref{sec:assembly}, and
+we use it without proving it again. The new immersion oscillates quickly around the old one, and it may
+cross itself. The construction also needs a unit normal field along the whole
+surface.
+
+For Theorem~A we have to remove three obstacles.
+\begin{enumerate}
+\item \emph{Self-intersections.} We show that a step creates none, even when the four coordinates are only part of the map and the remaining
+coordinates stay fixed. For embeddings in $\mathbb R^4$ alone, this was observed by Kitamura
+\cite{Kitamura} and used by Wu and Peng \cite{WP}.
+\item \emph{The normal Euler number.} Some embedded closed surfaces have no
+unit normal field. We allow the field to be undefined at finitely many
+points, and we place these points where the curvature is negative. This is the
+main new idea of the paper.
+\item \emph{Noncompact surfaces.} Each step takes place on a compact piece,
+and cutting it off leaves a small error in the metric. As in \cite{WP}, later
+steps absorb this error. We carry this out for every open surface.
+\end{enumerate}
+Under the conditions of Theorem~\ref{thm:four} we may also start from any strictly
+short embedding, while the constructions above start from special ones.
+
+\subsection{Why the projective plane is special}\label{sec:why}
+Let $B$ be the second fundamental form of a surface in $\mathbb R^4$, with
+components $B_{11},B_{12},B_{22}$ in an orthonormal tangent frame, and let
+$H=\frac12(B_{11}+B_{22})$ be the mean curvature vector. The Gauss equation
+says that
+\begin{equation}\label{eq:gaussintro}\tag{G}
+ K=|H|^2-\bigl|\tfrac12(B_{11}-B_{22})\bigr|^2-|B_{12}|^2 .
+\end{equation}
+If $K>0$ everywhere, then $H$ never vanishes, so the normal bundle has a
+section without zeros and the normal Euler number is zero. But every smooth
+embedding of the projective plane in $\mathbb R^4$ has normal Euler number
+$\pm2$ \cite[pp.~144, 153]{Massey}. Hence a projective plane of positive curvature does not
+embed isometrically in $\mathbb R^4$. This is the argument of Gromov and Rokhlin
+\cite[Appendix~4]{GR}.
+
+Negative curvature removes this obstruction. At a point with $K<0$ we may
+prescribe the second fundamental form
+\[
+ B(v,v)=\kappa\,(v_1^2-v_2^2,\ \pm2v_1v_2),\qquad \kappa=\sqrt{-K/2},
+\]
+for which $H=0$. When the tangent vector $v$ turns once, the normal vector
+$B(v,v)$ turns twice. So a small disk of negative curvature can absorb
+$\pm2$ of the normal Euler number, and this number is always even.
+
+On a closed surface in $\mathbb R^5$ we create such a disk ourselves. We add a
+small bump to the fifth coordinate, with small slope and large second
+derivative, and then the metric that is left for the other four coordinates has
+negative curvature at a point.
+
+\subsection{The proof in outline}
+We first make a short embedding, and then we lengthen it.
+
+\emph{The start.} Every closed surface has a smooth embedding in $\mathbb R^4$, and
+we make it short by scaling it down. On an open surface we use a height function as one
+coordinate and embed its level curves with the other three, at very small scale
+(Section~\ref{sec:starting}).
+
+\emph{The corrections.} Let $F$ be the short map. We write the missing part
+$g-F^*\delta_4$ of the metric as a sum of terms $a_i^2\,dx_i^2$ on small disks, and we
+add these terms one after the other. In Section~\ref{sec:assembly} we show that a correction creates no
+self-intersection. On an open surface there are infinitely many corrections, and each
+of them leaves a small error far out, which later corrections remove.
+
+\emph{The obstruction.} All disks together need one unit normal field of the surface. On
+an open surface there is always one. On a closed surface the normal Euler number $e$ of
+$F$ may forbid it. If the curvature is negative somewhere, we choose $|e|/2$ points of negative
+curvature. Near each of them we replace $F$ by an isometric embedding of a small disk
+that has the second fundamental form of Section~\ref{sec:why} at that point. Now there is
+a unit normal field away from these points, and all corrections take place away from them
+(Section~\ref{sec:core}). If the curvature of a closed surface is nowhere negative, then by the Gauss--Bonnet
+theorem the surface is a sphere, a torus, a Klein bottle or a projective plane. The first
+three have an embedding with $e=0$. The projective plane has none.
+
+\emph{Higher dimensions.} In $\mathbb R^m$ with $m\ge5$ we correct only the first four
+coordinates. The others stay fixed, and together they form a map $u$. So the first four
+have to induce the metric $g-du\cdot du$, and on a closed surface we arrange that its
+curvature is negative somewhere.
+
+In Section~\ref{sec:proofs} we put these parts together. A reader who takes
+Propositions~\ref{prop:assembly} and~\ref{prop:negative} for granted can read
+Sections~\ref{sec:starting} and~\ref{sec:proofs} first. In Section~\ref{sec:flat} we study projective
+planes whose curvature vanishes at some points, and in Section~\ref{sec:discussion} we
+discuss what remains open. Appendix~\ref{sec:appendix} contains the longer proofs.
+
+\section{Metric corrections with fixed extra coordinates}\label{sec:assembly}
+
+For symmetric tensors $a<b$ means that $b-a$ is positive definite.
+For a smooth immersion $F:M\to\mathbb R^4$ write $\gamma(F)=F^*\delta_4$
+and let $B_F$ be the normal part of its second derivative.
+We allow a fixed smooth map $u:M\to\mathbb R^k$, including $k=0$.
+We call $(F,u)$ the lift. In this section $g$ is the metric to be
+induced by the first four coordinates alone. A fine $C^0$ bound means
+a pointwise error smaller than a given positive continuous function.
+
+\begin{proposition}\label{prop:assembly}
+Suppose $M$ is a closed or open smooth surface without boundary,
+$\gamma(F)<g$,
+the lift is an embedding and $F$ has a smooth unit normal.
+For every continuous $\eta:M\to(0,\infty)$ there is an immersion $f$
+with $\gamma(f)=g$ and $|f-F|<\eta$ for which $(f,u)$ is an embedding.
+If $M$ is closed, one can join the two lifts by a smooth isotopy of
+embeddings keeping $u$ fixed.
+\end{proposition}
+
+The geometric input for correcting a large metric error is a unit normal
+along each disk used in the correction. We first make precise how much
+of the surface needs such a normal. This will also permit corrections
+away from a finite set when the normal bundle has nonzero Euler class.
+
+\subsection{A single correction}
+
+Use an ordered, locally finite family of open disks $D_i$ with compact
+closures, smooth boundary circles $C_i$, and coordinates $(x_i,y_i)$ on
+neighborhoods of the closures. Write $Y_i=\partial_{y_i}$. The circles
+$C_j$ with $j>i$ are called later than $D_i$. An exterior collar of $\overline D_i$
+is a thin annulus along $C_i$ outside $D_i$.
+
+We explain first what the conditions on the circles are for. In the correction on
+$D_i$ the derivative $\partial_{x_i}F$ starts to oscillate quickly on a circle in a
+plane, and we need a reference direction in this plane. Inside $D_i$ a unit
+normal $n$ of $F$ provides it, and near $C_i$ the normal part of
+$\partial_{y_i}^2F$ does. We can join the two if this normal part is neither zero
+nor opposite to $n$. But the same oscillation changes the second derivatives of the
+map on the later circles inside $D_i$, where the later corrections still need this
+property. At a crossing of two circles we need it for both at once, and there we ask
+for more. We arrange all conditions at the start, and each correction preserves them
+for the remaining circles.
+
+The \emph{position conditions} concern only the disks and their coordinates. The
+first three are those of \cite[Proposition~3.1]{OAI}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The circles are pairwise transverse with no triple points.
+\item For $j>i$ the restriction of $x_i$ to $C_j$ has only finitely many
+critical points in $\overline D_i$.
+\item At each crossing of two later circles in $\overline D_i$, $dx_i$ is
+nonzero on both of their fields.
+\item Each field $Y_i$ is tangent to its own circle $C_i$ at only finitely
+many points.
+\end{enumerate}
+We need the last condition only in Lemma~\ref{lem:jets}.
+
+Let $P$ be a finite set disjoint from all the closed disks and let $n$ be
+a smooth unit normal to $F$ on $M\setminus P$. For tangent vectors $v,w$
+put $A(v)=B_F(v,v)$ and $Z=B_F(v,w)$. Write $\widehat a=a/|a|$ for
+nonzero $a$, and define
+\[
+ Q(v,w)=\langle A(v),A(w)\rangle-
+ \big|Z-\langle Z,\widehat{A(v)}\rangle\widehat{A(v)}\big|^2
+ \quad (A(v)\ne0).
+\]
+The \emph{boundary conditions} are
+\begin{align}
+ A(Y_i)&\ne0,\qquad \widehat{A(Y_i)}\ne -n
+      &&\text{on }C_i,\label{eq:arccond}\\
+ \langle A(Y_i),n\rangle&>0,\qquad Q(Y_i,Y_j)>0
+      &&\text{on }C_i\cap C_j,\quad i\ne j,\label{eq:crosscond}
+\end{align}
+with both orders required. These are \cite[(3.2)--(3.3)]{OAI}.
+
+The next theorem is the analytic input of this paper. We quote it and do not
+prove it. It has no exceptional points, so here $P=\varnothing$.
+
+\begin{theoremB}[OpenAI \cite{OAI}, Wu and Peng \cite{WPplane}]
+Let $M$ be closed, let $F:M\to\mathbb R^4$ be an immersion with $B_F$ nowhere
+the zero tensor, and let $n$ be a smooth unit normal on all of $M$. Let
+$D_1,\ldots,D_N$ be disks that satisfy the position and boundary conditions.
+Write $D=D_1$, $(x,y)=(x_1,y_1)$ and suppose
+$\operatorname{Hess}_{\gamma(F)} x(\partial_y,\partial_y)>0$
+throughout $\overline D$. Let $a$ be smooth, positive on $D$ and zero
+off $D$, and let $q\ge2$ be an integer. Then for all sufficiently small $z>0$
+there are smooth immersions $f_z:M\to\mathbb R^4$ with the following properties.
+\begin{enumerate}
+\item $\gamma(f_z)=\gamma(F)+a^2dx^2$.
+\item $f_z\to F$ in $C^q(M\setminus D)$ as $z\to0$.
+\item On $\overline D$ let $E_0=\operatorname{span}(F_y,F_{yy})^\perp$. There is
+a smooth family of loops $\theta\mapsto V(p,\theta)$ in the planes $E_0(p)$,
+of period $2\pi$, with
+\[
+ |V|^2=|\operatorname{proj}_{E_0}F_x|^2+a^2,\qquad
+ \frac1{2\pi}\int_0^{2\pi}V(p,\theta)\,d\theta=\operatorname{proj}_{E_0}F_x,
+\]
+such that $V-\operatorname{proj}_{E_0}F_x$ extends smoothly by zero off $D$ and,
+uniformly on $D$ as $z\to0$,
+\[
+ \partial_x f_z=F_x-\operatorname{proj}_{E_0}F_x+V(\,\cdot\,,x/z)+o(1),\qquad
+ \partial_y f_z=F_y+o(1).
+\]
+\item The second form of $f_z$ is nowhere the zero tensor. There is a smooth
+unit normal to $f_z$ on $M$ satisfying the boundary conditions for all
+remaining circles. Off $D$ and a prescribed thin exterior collar it is the
+normalized orthogonal projection of $n$ to the new normal plane.
+\end{enumerate}
+\end{theoremB}
+
+Parts~(1) and~(3) are \cite[Proposition~7.1]{OAI} for the loop of
+\cite[Lemma~6.4]{OAI}, and part~(4) is proved in \cite[Section~8]{OAI}.
+Part~(2) for $q=2$ is contained in \cite[Proposition~7.1]{OAI}. For larger $q$ use
+the parameter choices in \cite[Sections~2.1--2.2]{WPplane}. Specifically, fix
+the exterior derivative order $q\ge2$ first, then start the exact correction at
+integer order $k_0\ge\max(10,2q)$, so the increments in \cite[(5.20)]{OAI} are
+summable in $C^q$ with sum tending to zero. Choose the finite expansion
+order after the resulting required accuracy and derivative orders. In
+\cite[(7.16)]{OAI} impose in addition $(q-1)\sigma<1/4$, and choose the
+oscillation parameter $z>0$ sufficiently small last. Each of the finitely
+many slow displacements then tends to zero in $C^q$ by
+\cite[(2.4)]{WPplane}, and every fast coefficient has zero exterior jets.
+In \cite{WPplane} these estimates come before the injectivity argument, so they hold
+for immersions too.
+
+By part~(3) the derivative of $f_z$ on $D$ does not converge to that of $F$.
+But the mean of the loop $V$ is the old value, so the map itself moves only a
+little. We now extend the Correction Theorem in three ways: the normal may be missing at the
+points of $P$, the maps converge uniformly on all of $M$, and embedded lifts stay
+embedded.
+
+\begin{lemma}\label{lem:primitive}
+Let $M$ be closed, $F$ immersive and $B_F$ nowhere the zero tensor,
+including at $P$. Assume the position and boundary conditions.
+For the first disk write $D=D_1$, $(x,y)=(x_1,y_1)$ and suppose
+$\operatorname{Hess}_{\gamma(F)} x(\partial_y,\partial_y)>0$
+throughout $\overline D$. Let $a$ be smooth, positive on $D$ and zero
+off $D$. For any fixed integer $q\ge2$ there are smooth immersions $f_z$,
+for sufficiently small $z>0$, with
+\[
+ \gamma(f_z)=\gamma(F)+a^2dx^2,\qquad
+ \|f_z-F\|_{C^0(M)}+\|f_z-F\|_{C^q(M\setminus D)}\longrightarrow0.
+\]
+Here and below tensors supported in a coordinate patch are extended by zero.
+The new second form is nowhere zero. There is a smooth unit normal on
+$M\setminus P$ satisfying the boundary conditions for all remaining circles.
+Off $D$ and a prescribed thin exterior collar it is the normalized orthogonal
+projection of $n$ to the new normal plane.
+If the old lift embeds, the straight interpolation of the lifts consists of
+embeddings for all sufficiently small $z$.
+\end{lemma}
+
+\begin{proof}
+\emph{The normal off $P$.} The statements in \cite[Sections~3--8]{OAI} assume a
+global section. In the construction of the velocity loop the section is used on
+$\overline D$ and a collar only. Indeed \cite[Lemma~6.1]{OAI}
+projects $n$ to the plane $E_0$
+to choose the interior frame and interpolates it with the boundary frame
+using \eqref{eq:arccond}. The negative Christoffel symbol
+$\Gamma^x_{yy}=-\operatorname{Hess}_{\gamma(F)}x(\partial_y,\partial_y)$
+makes $E_0$ complementary to $dF(TM)$ throughout the closed disk.
+The turn adjustments in \cite[Lemmas~6.3--6.4]{OAI} involve only the
+later arcs in the disk. The position conditions give the required finite
+tangencies, and \eqref{eq:crosscond} gives their strict collar inequality
+\cite[(6.12)]{OAI}. The loop of \cite[Lemma~6.4]{OAI} depends on a number, the turn
+threshold. We choose it as in \cite[Section~8.2]{OAI}.
+The realization theorem \cite[Proposition~7.1]{OAI} takes this local loop
+and the immersion on the whole closed surface. The auxiliary modes in
+\cite[Sections~2, 4 and 5]{OAI} choose their normals independently in
+coordinate patches using a nonzero component of $B_F$.
+This is why the tensor must remain nonzero even at $P$.
+
+The crossing, avoidance and normal
+adjustment arguments of \cite[Sections~8.1--8.4]{OAI} depend on the new maps
+only through their exact metric and the asymptotics \cite[(7.1)]{OAI}. Both are
+unchanged, so these arguments apply on the disk.
+Section~8.5 there joins the adjusted normal across a thin collar to the
+normalized projection of $n$. This projection is defined everywhere else
+on $M\setminus P$, because the new and old normal projections are uniformly
+close on the exterior and $|n|=1$. The remaining circles are compact and
+avoid $P$. Thus the exterior strict inequalities persist there, without
+any control of derivatives of $n$ near $P$. On a small disk about
+each point of $P$ the projection between the old and new normal planes
+is a bundle isomorphism close to the identity in compatible frames.
+After normalization on the punctured disk it preserves the local index.
+
+\emph{Uniform convergence.} Part~(3) of the Correction Theorem and the exterior convergence give,
+uniformly,
+\begin{equation}\label{eq:oblique}
+ df_z-dF=W_z+o(1),\qquad
+ W_z=(V-\operatorname{proj}_{E_0} F_x)\,dx\ \text{ on }D,
+ \qquad W_z=0\ \text{ off }D,
+\end{equation}
+where $V\in E_0$ and $W_z$ is bounded independently of $z$.
+Integrating the $y$ derivative of $f_z-F$ on each component of a vertical
+slice from a boundary endpoint gives uniform convergence, since the
+coordinate range is bounded.
+
+\emph{Embedded lifts.} We localize the projection argument of
+\cite[Sections~3--4]{Kitamura} and \cite[Lemma~2.1]{WP}. Write $E_0$
+as a graph from the normal plane of $F$ to its tangent plane, extending
+the graph map by a cutoff in a collar to get a smooth complement $E$
+on $M$. Near each parameter point the map $(p,v)\mapsto F(p)+v$,
+$v\in E_p$, is a local diffeomorphism at $(p,0)$. Its local inverse
+followed by base projection gives a map $\Psi$ with $\Psi(F(p))=p$ on a small
+chart and $d\Psi_{F(p)} E_p=0$. This construction uses only one local
+sheet of $F$. For $G_s=F+s(f_z-F)$, $0\le s\le1$, the maps $\Psi\circ G_s$
+converge in $C^1$ to the identity on smaller compact charts, uniformly
+in $s$, by \eqref{eq:oblique} and uniform convergence. On convex
+coordinate balls their derivatives differ from the identity by less
+than $1/2$ for small $z$, giving injectivity by integration along segments.
+This separates all pairs in a neighborhood of the diagonal and proves
+immersion. On the compact complement the old lift has positive
+minimum separation. Uniform convergence preserves this separation for the
+lifts $(G_s,u)$.
+\end{proof}
+
+\begin{lemma}\label{lem:prepared}
+Suppose $M$ is closed, the lift embeds, $B_F$ is nowhere zero, and a
+finite list as above has a preferred normal on $M\setminus P$ and satisfies
+the position and boundary conditions. Suppose smooth amplitudes $a_i$,
+positive exactly on $D_i$ and zero elsewhere, satisfy
+\[
+ g=\gamma(F)+\sum_i a_i^2 dx_i^2,\qquad
+ \operatorname{Hess}_{\gamma_i}x_i(Y_i,Y_i)>0\ \text{ on }\overline D_i,
+ \qquad \gamma_i=\gamma(F)+\sum_{j<i}a_j^2 dx_j^2 .
+\]
+Then the approximation and isotopy conclusion of
+Proposition~\ref{prop:assembly} holds.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:primitive} in order. The metric before step $i$
+is exactly $\gamma_i$. Split the uniform tolerance among finitely many
+steps and concatenate the isotopies, making each constant near its endpoints
+by smooth time reparametrization.
+\end{proof}
+
+\subsection{Decomposing a positive deficit}
+
+We need an ordered decomposition stable under small signed metric errors.
+
+\begin{lemma}\label{lem:decomposition}
+Let $\gamma,h$ be smooth positive definite tensors on $M$.
+There is a locally finite ordered family that satisfies the position conditions,
+with smooth functions $b_i$ positive on $D_i$ and zero elsewhere, and
+smooth fiberwise linear forms $\ell_i$ on symmetric tensors near
+$\overline D_i$, such that
+\begin{align}
+ T_i&=b_i^2\,\ell_i(\,\cdot\,)\,dx_i^2,\qquad \sum_i T_i=\mathrm{Id},
+       \label{eq:signed}\\
+ \ell_i(h)&>0,\qquad
+ \operatorname{Hess}_{\gamma+\sum_{j<i} T_j h} x_i>0
+       \quad\text{on }\overline D_i .\label{eq:phasepositive}
+\end{align}
+The disks may be taken subordinate to any prescribed open cover.
+On a closed surface the Hessian condition can instead be imposed for
+$\gamma+\sum_{j<i} T_j(\psi h)$ with any prescribed smooth $\psi\ge0$,
+leaving $\ell_i(h)>0$ unchanged.
+\end{lemma}
+
+Since $\ell_i$ is linear on each fiber, $T_i(\psi h)=\psi\,T_i(h)$ for every
+function $\psi$. So $T_i(\psi h)$ vanishes wherever $\psi$ does.
+
+The proof is in Appendix~\ref{sec:appendix}. The idea is this. At each point $h$ is a
+positive combination of the squares of three covectors. We localize these
+combinations with cutoffs, choose convex phases for them, and add them in many
+rounds with small amplitudes. Then all partial metrics stay close to a path from
+$\gamma$ to $\gamma+h$, and the phases are convex along this path. Small generic
+changes of the disks and the phases give the position conditions.
+
+\subsection{Preparing the second derivatives}
+
+The next step changes the second fundamental form by a possibly large
+amount, while the first derivatives of the induced metric change
+arbitrarily little. It applies after all the disks have been chosen.
+
+\begin{lemma}\label{lem:jets}
+Let $F$ be an immersion with embedded lift and a smooth unit normal $n$
+off $P$. Fix disks that satisfy the position conditions and whose closures avoid $P$.
+One can perturb $F$ to achieve \eqref{eq:arccond}--\eqref{eq:crosscond}
+and $B_F\ne0$ everywhere, with arbitrarily small fine $C^1$ changes
+of both map and induced metric. The lift stays embedded and, on a closed
+surface, isotopic to the old lift. The normal is transported by successive
+normalized projections.
+One may leave a neighborhood of a closed set $L\supset P$ fixed
+if $B_F\ne0$ there and all required circle conditions already hold
+there with $\langle A(Y_i),n\rangle>0$ on the protected arcs.
+\end{lemma}
+
+The proof is in Appendix~\ref{sec:appendix}. It uses normal perturbations of $F$ whose
+value and first derivative vanish at a point or along a curve. At a point they can
+prescribe all of $B_F$, and along a curve they can prescribe $A(v)$ for a direction $v$
+across the curve. If we cut them off at a small distance $r$, the metric changes only
+by $O(r)$ in $C^1$. So we first prescribe
+$B_F(v,w)=\gamma(F)(v,w)\,n$ at the crossings and the tangencies, and then we adjust
+$A(Y_i)$ along the rest of the circles. At a tangency the direction $Y_i$ does not
+cross the circle, so there we need the first method. A small generic perturbation
+removes the zeros of $B_F$ that are left.
+
+\subsection{Exhaustion and preservation of the embedding}
+\begin{proof}[Proof of Proposition~\ref{prop:assembly}]
+Choose the disks by Lemma~\ref{lem:decomposition} with the initial
+metric and its positive deficit. Apply Lemma~\ref{lem:jets} with $P$
+empty. Denote the prepared immersion by $F_0$, put
+$\gamma_0=\gamma(F_0)$ and set $h=g-\gamma_0$. Keep the same operators
+$T_j$. We can retain \eqref{eq:phasepositive}, now for $\gamma_0,h$,
+by the fine $C^1$ estimate on the induced metric. Indeed each closed
+disk meets only finitely many others, and all inequalities are strict
+on compact sets before the perturbation. Use less than half the prescribed
+pointwise tolerance for this preparation. If $M$ is closed,
+Lemma~\ref{lem:prepared} with $a_i=b_i\sqrt{\ell_i(h)}$ gives the result.
+
+For an open surface we perform each correction on a closed auxiliary
+surface. We adapt the signed error argument of \cite[Section~5]{WP},
+allowing arbitrary topology at infinity and lifts with nonclosed image.
+Fix a compact exhaustion $K_j$ with $K_j\subset\operatorname{int}K_{j+1}$.
+All estimates on compacta are taken in fixed background norms.
+At step $j$ we have an immersion $F_{j-1}$ with embedded lift,
+nowhere-zero second form and a preferred normal satisfying the boundary
+conditions for the remaining list. We make a compactly supported change
+with
+\begin{align}
+ a_j&=b_j\sqrt{\ell_j\Big(h-\sum_{i<j}E_i\Big)},\nonumber\\
+ \gamma(F_j)&=\gamma(F_{j-1})+a_j^2dx_j^2+E_j ,
+ \label{eq:cutmetric}
+\end{align}
+where $E_j$ is a small signed tensor on a distant compact collar $V_j$.
+
+\emph{Placement and absorption.}
+Take a compact subsurface with smooth boundary containing in its
+interior $K_j$, all closed disks through index $j$, all previous
+collars and all closed disks meeting a previous collar. These are
+finitely many compact sets. Take $V_j$ to be a narrow compact collar
+of that boundary disjoint from those sets. Such subsurfaces are
+obtained by regular levels of a smooth proper exhaustion.
+The collars escape every compact set. No closed disk meets two collars,
+and $T_k E_i=0$ for $k\le i$. Summing \eqref{eq:cutmetric} gives
+\[
+ \gamma(F_{j-1})=\gamma_0+\sum_{k<j}T_k\Big(h-\sum_{i<k}E_i\Big)+\sum_{i<j}E_i .
+\]
+The inner sum may run over all $i<j$, because the added terms $T_kE_i$ with
+$k\le i$ vanish. Therefore
+\begin{equation}\label{eq:actualmetric}
+ \gamma(F_{j-1})=\gamma_0+\sum_{k<j} T_k h
+       +\sum_{i<j}\Big(\mathrm{Id}-\sum_{k<j}T_k\Big)E_i .
+\end{equation}
+On each $V_i$ only finitely many operators are nonzero on a neighborhood,
+so all partial sums there have a common finite $C^1$ operator bound.
+Before step $i$ choose a positive $C^1$ tolerance on $E_i$ preserving
+the positive minima in \eqref{eq:phasepositive} on all disks meeting
+$V_i$, both for $\ell_j(h-E_i)$ and for the Hessian computed using
+\eqref{eq:actualmetric}. This is possible by continuity of the connection
+in $C^1$. The coefficient is bounded below before multiplication by the
+flat factor. Thus the prescribed amplitudes are smooth and positive on
+the disks, and the true metrics satisfy the phase inequalities.
+
+\emph{Closing a compact piece.}
+Lemma~\ref{lem:primitive} needs a closed surface. We thicken a compact piece
+of $M$ a little to the side of $-n$ and take the boundary of the thickened
+piece. The old surface is its top side, and the outward normal extends $n$.
+Figure~\ref{fig:thicken} shows a cross-section.
+In detail this is done as follows.
+Choose a smooth cutoff $\omega_j$ equal to one on the inner side of
+$V_j$, zero on the outer side, changing only in the collar.
+Choose a small closed exterior collar of $\overline D_j$ inside the
+region where $\omega_j=1$. List the finitely many later disks whose
+boundary circles meet $\overline D_j$ or this collar. Take a larger
+compact subsurface $S$ containing in its interior the support of
+$\omega_j$ and the closures of all the listed disks. Let $n$ be the
+current normal. The map
+\[
+ (p,t)\longmapsto F_{j-1}(p)+t n(p),\qquad
+ (p,t)\in S\times[-\tau,0],
+\]
+is an immersion for sufficiently small $\tau>0$, by compactness and
+independence of its three derivatives at $t=0$. Round the corners
+inside a narrow collar of $\partial S$ and restrict to the smooth
+boundary of this product. This gives a closed immersed surface retaining
+the original top sheet on the specified compact sets. The outward unit
+conormal to the boundary in the induced product-domain metric maps to
+a unit normal agreeing there with $n$. By relative jet transversality,
+as in the proof of Lemma~\ref{lem:jets}, we perturb the auxiliary immersion away from those sets to remove
+any zero second forms, projecting the normal. Self-intersections of
+this auxiliary immersion do not affect the construction.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,font=\small,
+  declare function={
+    sheet(\t)=0.28*sin(55*\t);
+    slope(\t)=0.28*55*3.14159/180*cos(55*\t);
+    nx(\t)=-slope(\t)/sqrt(1+slope(\t)^2);
+    ny(\t)=1/sqrt(1+slope(\t)^2);}]
+\def\depth{0.55}
+\coordinate (tr) at ({4},{sheet(4)});
+\coordinate (br) at ({4-\depth*nx(4)},{sheet(4)-\depth*ny(4)});
+\coordinate (tl) at ({-4},{sheet(-4)});
+\coordinate (bl) at ({-4-\depth*nx(-4)},{sheet(-4)-\depth*ny(-4)});
+\fill[embopen]
+  plot[domain=-4:4,samples=70] ({\x},{sheet(\x)})
+  -- (tr) to[out=0,in=0,looseness=1.6] (br)
+  -- plot[domain=4:-4,samples=70] ({\x-\depth*nx(\x)},{sheet(\x)-\depth*ny(\x)})
+  -- (bl) to[out=180,in=180,looseness=1.6] (tl) -- cycle;
+\draw[line width=0.9pt]
+  (tr) to[out=0,in=0,looseness=1.6] (br)
+  -- plot[domain=4:-4,samples=70] ({\x-\depth*nx(\x)},{sheet(\x)-\depth*ny(\x)})
+  -- (bl) to[out=180,in=180,looseness=1.6] (tl);
+\draw[dashed] plot[domain=-5.9:-4,samples=20] ({\x},{sheet(\x)});
+\draw[dashed] plot[domain=4:5.9,samples=20] ({\x},{sheet(\x)});
+\draw[line width=1.5pt] plot[domain=-4:4,samples=70] ({\x},{sheet(\x)});
+\draw[embnew,line width=3.2pt] plot[domain=-0.8:0.8,samples=20] ({\x},{sheet(\x)});
+\foreach \aa in {-3.3,2.6}
+  \draw[embnotext,line width=3.2pt] plot[domain=\aa:{\aa+0.7},samples=12] ({\x},{sheet(\x)});
+\foreach \tt in {-3.75,-1.7,1.7,3.75}
+  \draw[->] ({\tt},{sheet(\tt)}) -- ({\tt+0.6*nx(\tt)},{sheet(\tt)+0.6*ny(\tt)});
+\node[right] at ({-1.7+0.6*nx(-1.7)},{sheet(-1.7)+0.5*ny(-1.7)}) {$n$};
+\foreach \tt in {-2.6,2.6}
+  \draw[->] ({\tt-\depth*nx(\tt)},{sheet(\tt)-\depth*ny(\tt)})
+    -- ({\tt-(\depth+0.5)*nx(\tt)},{sheet(\tt)-(\depth+0.5)*ny(\tt)});
+\node[embnew] at (0,0.75) {$D_j$};
+\node[embnotext] at (-2.95,0.65) {$V_j$};
+\node[embnotext] at (2.95,0.85) {$V_j$};
+\node[left] at (-5.9,{sheet(-5.9)}) {$M$};
+\draw[|<->|] (-4,-1.75) -- (4,-1.75) node[midway,fill=white] {$S$};
+\draw[|<->|] (-2.6,1.45) -- (2.6,1.45) node[midway,fill=white] {$\omega_j=1$};
+\end{tikzpicture}
+\caption{Closing a compact piece~$S$ of an open surface~$M$, drawn one dimension
+lower. We thicken $S$ to the side of~$-n$. The boundary of the thickened piece
+(grey) is a closed surface with $S$ on its top side, and its outward normal
+extends~$n$. In general this surface crosses itself, which does no harm. We correct the metric on the disk~$D_j$. In the collar~$V_j$ the
+cutoff~$\omega_j$ falls from one to zero, so nothing changes farther out.}
+\label{fig:thicken}
+\end{figure}
+
+\emph{Making and cutting off the correction.}
+On the closed surface apply Lemma~\ref{lem:primitive} to $D_j$ followed
+in the list by the selected later disks in their original order.
+Take $q=j+2$ and use the top sheet to set
+\[
+ F_j=F_{j-1}+\omega_j(f_z-F_{j-1}),
+\]
+extending the change by zero. This gives \eqref{eq:cutmetric} with
+$E_j$ supported in $V_j$ and tending to zero in $C^1$, by exterior
+$C^2$ convergence. Take the new normal from the lemma on the disk and
+its thin collar. Farther out use normalized projection of the previous
+normal to the new normal plane. These definitions agree on a band
+where $\omega_j=1$. On the remaining compact region of change, exterior
+$C^2$ convergence preserves the nonvanishing second form and the
+strict conditions on the finitely many relevant circles. Nothing changes
+outside the support of the cutoff. We can impose arbitrarily small
+uniform displacement and arbitrarily small $C^{j+2}$ displacement on
+the exterior of $D_j$ in this step.
+
+The local projection argument following \eqref{eq:oblique} applies
+unchanged on a compact neighborhood of the cutoff support, since the
+cutoff is one near $\overline D_j$ and the exterior changes tend to zero
+in $C^1$. It gives local immersion and separation of nearby pairs.
+Distant pairs within the compact neighborhood are separated by the
+original lift at this step. The old image of the cutoff support also has
+positive distance from the image of the complement of the neighborhood:
+otherwise compactness would give a sequence of image points from that
+complement converging to the image of a point of the support, contradicting
+continuity of the inverse of the old embedding. Thus the new lift is
+injective for small $z$. It is an embedding as well. A sequence escaping
+all compact sets cannot converge in image to a changed point by this
+separation, or to an unchanged point by the old embedding. Any inverse
+continuity failure would yield such a subsequence by compactness and
+injectivity.
+
+\emph{Taking the limit.}
+Let $d$ be a background Riemannian distance on $M$. After step $m$
+put $\widetilde F_m=(F_m,u)$ and define
+\[
+ \Delta_m=\min\bigl(1,\inf\{|\widetilde F_m(p)-\widetilde F_m(q)|:
+                 p\in K_m,\ q\in M,\ d(p,q)\ge 1/m\}\bigr).
+\]
+This number is positive by the same compactness and inverse continuity
+argument, even if $\widetilde F_m$ is not proper. At step $j$ impose
+\[
+ \|F_j-F_{j-1}\|_\infty
+    < 2^{-j-3}\min\bigl(\{1\}\cup\{\Delta_m:1\le m<j\}\bigr).
+\]
+Also impose a pointwise bound $2^{-j-2}$ times the given tolerance,
+possible by compact support, and an exterior $C^{j+2}$ bound $2^{-j}$
+on $K_j\setminus D_j$. Local finiteness of the disks now gives smooth
+convergence on compacta to a map $f$. For every compact set, all disk
+terms affecting it eventually occur. Every error meeting the set then
+cancels by \eqref{eq:signed} and \eqref{eq:actualmetric} once the disks
+meeting that error have occurred. Hence $\gamma(f)=g$.
+For each $m$ the limiting lift separates the pairs defining $\Delta_m$
+by at least $\Delta_m/2$. Taking $m$ large proves injectivity and,
+for every fixed $p$, separation from the complement of each neighborhood
+of $p$. This last assertion gives continuity of the inverse on the image.
+\end{proof}
+
+\section{Placing the normal Euler class in negative curvature}\label{sec:core}
+
+Here $M$ is closed and connected. As before, $F:M\to\mathbb R^4$ is an
+immersion, $u$ is a fixed map into an additional Euclidean space (possibly
+zero-dimensional), and $(F,u)$ is an embedding. Shortness in this section
+means $\gamma(F)<g$. We first treat the four-dimensional metric $g$
+itself. When there are extra coordinates, we apply this to the
+metric $g-du\cdot du$ that they leave over (Lemma~\ref{lem:residual}).
+
+\begin{proposition}\label{prop:negative}
+Assume $\gamma(F)<g$. If $K_g<0$ somewhere, one can approximate $F$ uniformly by smooth
+isometric immersions $F'$ of $g$ into $\mathbb R^4$ for which $(F',u)$
+is an embedding smoothly isotopic to $(F,u)$.
+\end{proposition}
+
+Here is the plan. We choose finitely many points with $K_g<0$, the centers. Near
+them we change the starting map so that it is already isometric, and farther out it
+stays strictly short. On annuli between the two we place disks on which we can pass
+from one to the other. The disks of all corrections avoid the centers. The unit normal
+that we carry through the corrections is not defined at the centers, but the maps and
+the metrics are smooth there too.
+
+\subsection{The index to be realized}
+Orient $\mathbb R^4$. This identifies the orientation systems of the
+normal bundle $\nu$ of $F$ and of $TM$. Let $e$ be the normal Euler
+number with this identification. Reversing a tangent frame then also
+reverses the normal orientation, preserving the local index of a section.
+The number $e$ is even. Indeed the degree-two part of
+$w(TM)w(\nu)=1$ gives
+\[
+ w_2(\nu)=w_1(TM)^2+w_2(TM)=0 .
+\]
+Both terms on the right evaluate on the mod-two fundamental class to
+$\chi(M)$ modulo two. For the first term this follows also by taking
+the disjoint one-sided generators on a connected sum of projective
+planes. The top Stiefel--Whitney class is the reduction of the Euler
+class. These statements also follow directly by taking the parity of
+the boundary winding obstruction to extending a unit section.
+
+We recall the extension criterion we use. Prescribe a unit section on
+a closed annular collar around each of finitely many distinct points.
+Its degree at a point is computed in frames extending across the disk
+and along the positively oriented circle in the chosen tangent
+orientation. The sections extend over the complement of the inner
+disks precisely when their degrees sum to $e$. Indeed triangulate the
+remaining surface relative to its boundary, extend over its one-skeleton,
+and compute the degrees around the remaining faces. Capping by the
+prescribed disks shows that the sum of the remaining degrees is $e$
+minus the prescribed sum. Changing a section by a full turn on an
+interior edge changes the two adjacent degrees by opposite units,
+using the paired orientations. A spanning tree in the dual graph
+therefore moves all degrees to one face. When its remaining degree
+vanishes all faces can be filled. Smooth approximation relative to
+slightly smaller collars and normalization give the smooth version.
+On a punctured disk the given section always extends inwards away
+from the center. A regular homotopy of $F$ does not change $e$,
+because the normal bundles of its maps together form a bundle over $M\times[0,1]$.
+
+If $e=0$ use Proposition~\ref{prop:assembly}. Otherwise choose
+$|e|/2$ distinct points in $\{K_g<0\}$ and set $\epsilon=\operatorname{sign} e$.
+The local construction below gives degree $2\epsilon$ at each.
+
+\subsection{A disk with prescribed second form}
+\begin{lemma}\label{lem:localnegative}
+In geodesic normal coordinates $(x,y)$ about such a point $p$, put
+$\kappa=\sqrt{-K_g(p)/2}$. There is an isometric embedding $I$ of a
+small disk into $\mathbb R^4$ with prescribed center and orthonormal
+tangent frame and, in a compatible normal frame, second form at $p$
+\[
+ B_I(v,v)=\kappa(v_1^2-v_2^2,\,2\epsilon v_1v_2).
+\]
+For metrics $g_\delta$ depending smoothly on a real parameter,
+$g_0=g$, equal to $g$ near $p$, the same conclusion holds with
+$I_\delta$ converging smoothly to $I$ on a fixed smaller disk.
+The disk for this conclusion can be fixed before specifying the
+perturbation, provided the parameter interval may subsequently shrink.
+\end{lemma}
+
+The proof is in Appendix~\ref{sec:appendix}. We take $\epsilon\kappa xy$ as the
+fourth coordinate. The metric that is left for the other three has negative
+curvature near $p$, and we immerse it in $\mathbb R^3$ by solving the Gauss and Codazzi
+equations, which here form a hyperbolic system.
+
+\subsection{A prescribed deficit with an overlap annulus}
+We explain the choices at one of the finitely many centers, keeping
+their neighborhoods disjoint. Each choice depends on the earlier ones, so we
+first list them in their order.
+\begin{enumerate}
+\item The linear patch, where $F(q)=(sq,0)$ with $0<s<1$ after a small change
+of $F$.
+\item The solution $I$ of Lemma~\ref{lem:localnegative} for the metric $g$, on
+a fixed disk.
+\item The outer radius $b_1$, well inside the linear patch and this disk.
+\item The radius $b_0\ll b_1$ and the compression $R(r)$.
+\item A thin annulus inside $0<r<b_0$, on which the strict inequalities
+below hold for $I$.
+\item The phases $x_i$ and finitely many disks in this annulus, the tensor $\Theta$
+and a smaller closed annulus $U$.
+\item The cutoff $\psi$.
+\item The number $\delta>0$, which fixes the perturbed solution $I_\delta$ and
+the new immersion $F_0$.
+\end{enumerate}
+The next subsection then adds a second list of disks, corrects the amplitudes
+with a small number $\eta>0$ and prepares the second derivatives. The
+oscillation parameters $z$ of Lemma~\ref{lem:primitive} come last.
+Figure~\ref{fig:rings} shows the choices along the radius.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1.06cm,y=1cm,font=\small]
+\newcommand{\bandrow}[5]{\draw[fill=#4] (#1,#3-0.24) rectangle (#2,#3+0.24); \node at ({(#1+#2)/2},#3) {#5};}
+\foreach \xx in {5.5,7.5,8.9,10.6} {\draw[gray,dotted] (\xx,-0.15) -- (\xx,4.55);}
+\node[left] at (-0.15,4.1) {new map $F_0$};
+\bandrow{0}{8.9}{4.1}{white}{$I_\delta\circ\Pi$}
+\bandrow{8.9}{10.6}{4.1}{white}{cutoff}
+\bandrow{10.6}{12}{4.1}{white}{$(sq,0)$}
+\node[left] at (-0.15,3.3) {compression $R$};
+\bandrow{0}{5.5}{3.3}{white}{$R(r)=r$}
+\bandrow{5.5}{7.5}{3.3}{white}{bends}
+\bandrow{7.5}{12}{3.3}{white}{$R(r)=sr$}
+\node[left] at (-0.15,2.5) {fixed disks};
+\bandrow{1.7}{4.7}{2.5}{embyes}{}
+\bandrow{2.2}{4.2}{2.5}{embopen}{$U$}
+\node[left] at (-0.15,1.55) {cutoff $\psi$};
+\draw[gray] (0,1.25) -- (12,1.25);
+\draw[line width=1.2pt] (0,1.25) -- (2.8,1.25) .. controls (3.3,1.25) and (3.4,1.85) .. (3.9,1.85) -- (12,1.85);
+\node[above] at (1.2,1.22) {$0$};
+\node[below] at (8.2,1.85) {$1$};
+\node[left] at (-0.15,0.55) {missing: $g-\gamma_0$};
+\bandrow{0}{1.7}{0.55}{white}{$0$}
+\bandrow{1.7}{2.8}{0.55}{embyes}{$\delta\Theta$}
+\bandrow{2.8}{4.7}{0.55}{embyes}{$\delta\Theta+\psi h$}
+\bandrow{4.7}{12}{0.55}{white}{$h$}
+\draw[->] (0,-0.15) -- (12.35,-0.15) node[right] {$r$};
+\foreach \xx/\lab in {0/0,5.5/b_0,7.5/{b_1/3},8.9/{b_1/2},10.6/b_1} {\draw (\xx,-0.07) -- (\xx,-0.23) node[below] {$\lab$};}
+\end{tikzpicture}
+\caption{The choices around one center, drawn along the radius~$r$ and not to
+scale. Near the center the new map already has the metric~$g$, and nothing is
+missing. The fixed disks lie in an annulus. In the ring~$U$ they overlap so much
+that they can absorb every small error there, and there the cutoff~$\psi$ begins. From
+there on the second list of disks supplies~$\psi h$.}
+\label{fig:rings}
+\end{figure}
+
+Translate the value of $F$ at the center to zero.
+In geodesic coordinates $q=(x,y)$ for $g$, a rotation puts the derivative
+of $F$ at zero in the form $(A,0)$ with $A$ a positive definite symmetric
+matrix of norm less than one. We can make $F$ equal to $(sq,0)$
+on a smaller disk, with $0<s<1$, by a strictly short regular homotopy.
+First cut off the Taylor remainder on a ball of radius $b$. The $C^1$
+cost is $O(b)$. Next replace $A$ near zero by $sI_2$ using a convex
+combination with a cutoff depending on $\log r$, $r=|q|$. Its derivative
+with respect to $\log r$ can be arbitrarily small by taking a long
+interval towards $-\infty$. The extra term in the derivative of the
+map then has arbitrarily small norm, whereas the convex combination
+has strictly positive lower and strict upper singular-value margins.
+Here and below the projection to the first two coordinates has
+derivative with uniformly positive symmetric part on a fixed small
+convex coordinate ball. This holds for the original map by continuity
+and persists throughout the indicated interpolations.
+
+Use the solution $I$ of Lemma~\ref{lem:localnegative} with
+$I(0)=I_\delta(0)=0$ and derivative
+$(I_2,0)$ in these frames. Fix an outer radius $b_1$ well inside the
+linear patch and the solution disk, small enough for the estimates below.
+In the polar coordinates of $g$ we have $g=dr^2+J(r,\theta)^2d\theta^2$,
+where $\partial_r J>0$ for $0<r\le b_1$ by the expansion at the center.
+Choose $b_0\ll b_1$ so small that there is a smooth increasing
+compression $r\mapsto R(r)$, equal to $r$ up to $b_0$ and to $sr$
+past $b_1/3$, with
+\[
+ s/2\le R'(r)\le1,\qquad s\le R(r)/r\le1.
+\]
+For example take $R=r[1-(1-s)\omega(\log r)]$ with a nondecreasing
+cutoff $\omega$ from zero to one of sufficiently small derivative.
+The radial map $\Pi(q)=R(r)q/r$ is nonexpanding for $g$ by the formula
+for $J$, and its Euclidean derivative is symmetric with eigenvalues in
+$[s/2,1]$.
+
+Inside $0<r<b_0$ take a small annulus. Put
+$T=(-\sin\theta,\cos\theta)$ in the coordinate frame.
+For $I$, the normal direction of $B_I(T,T)$ winds $2\epsilon$ times
+on every small concentric circle. Indeed, in the paired frame extending
+over the disk its unnormalized components converge uniformly as $r\to0$
+to $-\kappa(\cos 2\theta,\epsilon\sin 2\theta)$. The tensor $B_I$ is
+nowhere zero on the small disk. With the angular normal
+$n=B_I(T,T)/|B_I(T,T)|$, the pure forms $B_I(v,v)$ pair positively
+with $n$ for unit vectors close to the angular line, and the crossing
+test $Q(v,w)>0$ holds in both orders for two such vectors. This
+follows by compactness from $Q(T,T)=|B_I(T,T)|^2$.
+
+Choose finitely many small disks, round in the coordinates $q$, whose closures lie in this annulus.
+Use phases $x_i=r^2/2+\alpha_i(q)$ with small linear functions $\alpha_i$.
+Their gradients are almost radial in direction and nonzero on the
+disks, and their Hessians for $g$ are positive definite. They can be
+completed by linear coordinates on sufficiently small enlarged disks.
+On a closed concentric subannulus $U$ arrange that at each point
+three of the disks containing the point have linearly independent
+squares $dx_i^2$. Indeed, take three distinct, almost radial covector
+lines at each patch center, shrink the patch to keep the lines distinct,
+and use a finite cover. Three distinct lines in a two-dimensional
+cotangent space give a basis of squares. Choose positive interior
+bumps $b_i$ flat at the boundaries and put
+\[
+ \Theta=\sum_i b_i^2 dx_i^2 .
+\]
+All these choices allow open variations of the disk radii and linear
+terms. Impose the generic conditions of Lemma~\ref{lem:decomposition}
+within this list, and keep the covectors $d\alpha_i$ distinct. Let $Y_k$
+span $\ker dx_k$. For $k\ne i$ the function $dx_i(Y_k)$ has at most two zeros
+on the circle $C_k$. Indeed it is a nonzero multiple of the determinant of
+$q+d\alpha_i$ and $q+d\alpha_k$, which is affine linear in $q$ and not
+constant. So its zeros lie on a line.
+
+Let $\psi$ be smooth and radial, equal to zero through a circle
+strictly inside $U$, positive from there outwards, and one near and
+beyond the outer edge of $U$. In Lemma~\ref{lem:localnegative} now use
+\[
+                g_\delta=g-\delta\Theta-\delta\psi g .
+\]
+The disks, $U$, and cutoffs have already been fixed. For sufficiently
+small positive $\delta$ the resulting $I_\delta$ retains all the
+strict tests on the annulus, including the winding, with its own
+angular normal. In particular the Hessian requirements hold throughout
+the list of additions $\delta b_i^2dx_i^2$ in any fixed order, since
+all the partial metrics there tend to $g$ in $C^1$.
+
+Use $I_\delta\circ\Pi$ inside the linear patch, interpolating from
+$I_\delta(sq)$ to $(sq,0)$ by a smooth cutoff between $b_1/2$ and
+$b_1$. For $b_0\le r\le b_1/2$ the image under $\Pi$ has radius at least $b_0$,
+so the induced metric is $\Pi^*((1-\delta)g)<g$. The cutoff ring is
+strictly short as well: there the two maps differ by $O(b_1^2)$ in
+value and $O(b_1)$ in derivative, and the cutoff costs $O(1/b_1)$
+in derivative. These estimates use a common $C^2$ bound, say one
+plus the bound for $I$ on the original disk. It can be ensured by
+taking $\delta$ small last. The symmetric part of the projected
+derivative is positive throughout, since this derivative differs from
+$D\Pi$ by $O(b_1)$ before the cutoff and from $sI_2$ by $O(b_1)$ on it.
+
+The same positivity holds during straight interpolation from the
+linear patch, giving local injectivity by integration on the fixed
+convex ball. For all remaining pairs involving a changed point one
+can use the positive separation of the original lifted images of a
+smaller closed ball and the complement of the fixed ball. All changes
+can be arbitrarily small in $C^0$ by the choice of the initial scale.
+Thus these are regular homotopies with lifted isotopies.
+
+Denote the resulting immersion by $F_0$ and its metric by $\gamma_0$.
+Use the sum of the fixed disk tensors $\Theta$ over all centers and the
+function $\psi$ equal to one elsewhere, with a common small $\delta$.
+The angular normals on collars containing the fixed disks extend
+over $M$ minus the centers by the index criterion. We have
+\begin{equation}\label{eq:splitcore}
+ g-\gamma_0=\delta\Theta+\psi h,\qquad h>0
+\end{equation}
+with $h$ smooth: it equals $\delta g$ up to the start of compression
+and is defined by subtraction elsewhere.
+
+\subsection{Joining the lists and finishing the proof}
+We complete the proof of Proposition~\ref{prop:negative}.
+Use all the fixed disks first. In the following notation $U$ denotes
+the union of the closed overlap annuli. On a neighborhood of $U$ the
+map
+\[
+ (\lambda_i)_i\ \longmapsto\ \sum_{i\ {\rm fixed}}\lambda_i b_i^2dx_i^2
+\]
+onto symmetric tensors is surjective. It has a smooth linear right
+inverse there, by using an invertible triple near each point and a
+partition of unity. A signed error with compact support inside this
+neighborhood can thus be absorbed in the coefficients of the fixed
+disks with the same support and bounded $C^1$ cost. Here and below the
+cost constants are for the already chosen disks.
+
+Take the second list from Lemma~\ref{lem:decomposition} with
+$\gamma=\gamma_0+\delta\Theta$, $h$ from \eqref{eq:splitcore}, and
+multiplier $\psi$. Denote its data by $b'_j,x'_j,\ell'_j,T'_j$.
+Retain just the disks whose closures meet $\operatorname{supp}\psi$.
+Choose the cover fine enough that these closures miss the centers
+and their portions in $\{\psi=0\}$ lie in a compact subset of
+$\operatorname{int}U$. This is possible since the boundary circles
+of $\operatorname{supp}\psi$ are interior to $U$.
+The omitted summands $T'_j(\psi h)$ are identically zero.
+
+We check the position conditions for both lists together. Near the fixed disks use
+the original coordinates $q$ as base charts for the new circles,
+with enlarged patches away from the centers. The restriction of
+$r^2/2+\alpha_i(q)$ to a new circle is constant plus a first harmonic,
+nonconstant if the center is different from $-d\alpha_i$ in these
+coordinates. Avoid these finitely many centers. Choose new radii
+generically for transversality, absence of triple intersections and
+avoidance by new circles of the finitely many old zeros of
+$dx_i(Y_k)$ on later fixed circles. At mixed crossings and crossings
+of two new circles in an old disk, the condition on each new field
+excludes one affine line of its linear phase parameters. All remaining
+requirements are internal to the lists. These choices can be made
+within the open margins of the decomposition.
+
+The provisional sum for the second list is
+$\sum_j T'_j(\psi h)=\psi h$. To make its coefficients strictly
+positive even at the inner edges, choose a nonnegative smooth $\zeta$
+supported in $\operatorname{int}U$, equal to one on the portions
+of the retained closures where $\psi=0$. Use squared amplitudes
+\[
+                  (b'_j)^2(\psi+\eta\zeta)\ell'_j(h)
+\]
+on the retained disks, with $\eta>0$ small. The added tensor
+$\eta\sum_{j\ {\rm retained}} T'_j(\zeta h)$ is supported in
+$\operatorname{int}U$. Subtract it using the fixed right inverse.
+The fixed coefficients, originally $\delta$, stay positive, and all
+partial metrics change by $O(\eta)$ in $C^1$. Thus their strict
+Hessian tests persist. The coefficients multiplying the squared
+bumps on both lists now have positive minima on their respective
+closed disks, and the total metric is $g$.
+
+It remains to prepare the boundary jets, including new crossings.
+Let $\Omega=\operatorname{int}U\cup\{\psi>0\}$. On a neighborhood
+of $M\setminus\Omega$ the original local immersion $I_\delta$ is
+unchanged by compression, its second form is nonzero, and only fixed
+circles can occur. There all their pure forms pair positively with the
+chosen normal and the crossing tests hold. The combined coefficient
+map of the two lists is surjective on $\Omega$: use the fixed disks
+on $\operatorname{int}U$ and \eqref{eq:signed} where $\psi>0$.
+Fix a smaller open set $V$ with closure in $\Omega$ containing all new
+closed disks and all points outside the protected neighborhood.
+By Lemma~\ref{lem:jets} with $L=M\setminus V$ we can prepare the jets with changes supported
+in that smaller set. Subtract the change in $\gamma_0$ by a right
+inverse on a neighborhood of its closure, again obtained by a
+partition of unity. The metric change is arbitrarily small in $C^1$,
+so the coefficient and partial metric tests survive this last
+adjustment too. Positive smooth square roots of the coefficients
+times the bumps give the required amplitudes.
+
+The normal is defined off the centers, and the second form is nowhere
+zero as a tensor on the whole surface. Apply Lemma~\ref{lem:prepared}.
+The total uniform error can be made arbitrarily small by allocating
+parts of the tolerance to the initial changes, the jet preparation
+and the finite sequence of corrections. The lifted isotopies
+concatenate, proving Proposition~\ref{prop:negative}.\hfill$\square$
+
+\section{Short starting maps and extra coordinates}\label{sec:starting}
+
+\subsection{Controlling the ends of an open surface}
+
+One coordinate will distinguish levels of an exhaustion. On each level
+we can use three other coordinates to embed the level curves, with
+arbitrarily little cost to the metric. At a saddle it is important to
+allow the two sides of the critical level to have the same number of
+components.
+
+\begin{lemma}\label{lem:heightlift}
+Let $\phi\colon M\to\mathbb R$ be a smooth proper Morse function bounded
+below on a surface without boundary. Suppose the critical values are
+distinct. There is a smooth $X\colon M\to\mathbb R^3$ such that
+$(\phi,X)$ is a proper embedding.
+\end{lemma}
+
+The proof is in Appendix~\ref{sec:appendix}. On each regular level $X$ embeds the
+level curves as unlinked circles in $\mathbb R^3$. Near a critical level we use an
+explicit local model, and between the critical levels we join the circles by
+isotopies.
+
+\begin{proposition}\label{prop:shortstart}
+Every connected open Riemannian surface $(M,g)$ admits a bounded
+smooth strictly short embedding in $\mathbb R^4$ extending to a
+topological embedding of its one-point compactification. If $g$ is
+complete, it also admits a proper smooth strictly short embedding
+in $\mathbb R^4$.
+\end{proposition}
+
+\begin{proof}
+Choose a proper Morse exhaustion $\phi\geq 1$ with distinct critical
+values. For example, start with a smooth
+exhaustion at least $2$ obtained by a partition of unity on relatively
+compact sets. Approximate in the strong $C^1$ topology by a smooth
+Morse function with distinct critical values, keeping the value
+error below $1$. Here we use Morse density
+\cite[Ch.~6, \S1, Theorem~1.2]{Hirsch} and multijet transversality
+\cite[Ch.~II, Theorem~4.13 and Proposition~6.13]{GG}. Two distinct
+critical points of equal value impose five conditions on a pair of first
+jets, whereas the configuration space has dimension four.
+
+In the complete case we may also require $|d\phi|_g<1/2$. Indeed,
+$3+d_g(o,\cdot)/4$ is proper by Hopf--Rinow. Apply
+\cite[Theorem~1]{AFLR} with uniform error below $1/2$ and increase in
+Lipschitz constant at most $1/8$, then take the above perturbation
+with derivative error below $1/8$.
+
+Choose $X$ by Lemma~\ref{lem:heightlift}. For $j=1,2,\ldots$ choose
+a finite bound $C_j\geq 1$ for
+\[
+  1+|d\phi|_g+\|dX\|_g+|X|(1+|d\phi|_g)
+  \quad\text{on } \phi^{-1}([j,j+1]).
+\]
+All differential norms here are operator norms. There is a positive
+smooth function $a$ on $[1,\infty)$ satisfying
+\[
+   a+|a'| < 2^{-j-3}/C_j \qquad \text{on } [j,j+1].
+\]
+For instance, sum a locally finite smooth partition of unity of
+bounded supports with positive constant weights. For each summand
+choose its weight so that its $C^1$ norm on every interval it meets
+is smaller than the indicated bound divided by twice the number
+of summands meeting that interval. This gives
+$|a(\phi)X|<2^{-j-3}$ and $\|d(a(\phi)X)\|_g<2^{-j-3}$ on the same slabs.
+
+For the proper assertion take $(\phi,a(\phi)X)$ with $|d\phi|_g<1/2$.
+For the bounded assertion take $(b(\phi),a(\phi)X)$ with
+$b(t)=\int_t^\infty a(s)\,ds$. Now $|d(b(\phi))|_g<1/2$ even for the
+unrestricted exhaustion. Both changes are diffeomorphisms onto their
+images on the ambient height slabs, since the height changes have
+nonvanishing derivative and $a>0$. Both maps are strictly short.
+In the second construction the entire image tends to zero at infinity
+and $b(\phi)>0$ on $M$, so assigning zero to the added point gives the
+asserted embedding by compactness.
+\end{proof}
+
+We note two things for later. If we change the proper map by less than one, it stays
+proper. If we approximate the bounded map by embeddings with error less than
+$b(\phi)/2$, they still extend injectively over the added point.
+
+\subsection{The metric left after fixing extra coordinates}
+
+For a smooth map $u$ to $\mathbb R^k$ write
+$du\cdot du=\sum_{\alpha=1}^k du^\alpha\otimes du^\alpha$.
+The following formula determines the sign of the curvature change.
+
+\begin{lemma}\label{lem:residual}
+Let $\bar g=g-du\cdot du$ be positive definite. In local coordinates put
+\[
+  Q=(I-du\,g^{-1}du^{\mathsf T})^{-1},
+  \qquad U_{ij}=(\nabla_g^2 u)_{ij}.
+\]
+Then $Q$ is positive definite and
+\[
+  K_{\bar g}\det\bar g=K_g\det g
+    -\langle Q U_{11},U_{22}\rangle
+    +\langle Q U_{12},U_{12}\rangle .
+\]
+\end{lemma}
+
+\begin{proof}
+The operator norm of $du$ for $g$ is less than one, giving the
+positivity. Use the graph of $u$ in the product with metric
+$g\oplus(-\delta_k)$, where $\delta_k$ is Euclidean. Its tangent
+metric is $\bar g$. Its normals are
+$N(a)=(g^{-1}du^{\mathsf T}a,a)$ with
+$\langle N(a),N(b)\rangle_{\rm amb}=-\langle Q^{-1}a,b\rangle$.
+After subtracting the graph tangent corresponding to
+$\nabla^g_{\partial_i}\partial_j$, the ambient derivative of the
+$j$th tangent in direction $i$ is $(0,U_{ij})$. Pairing with $N(b)$
+shows that its normal projection is $N(QU_{ij})$. The ambient
+curvature term on the two graph tangents is $K_g\det g$, so the
+Gauss equation gives the formula.
+\end{proof}
+
+\begin{proposition}\label{prop:generic}
+Let $m\geq 5$. On a closed Riemannian surface $(M,g)$ every
+distance-nonincreasing map into $\mathbb R^m$ is uniformly
+approximable by smooth strictly short embeddings
+\[
+    (F,u)\colon M\longrightarrow\mathbb R^4\times\mathbb R^{m-4}
+\]
+such that $F$ is an immersion and $g-du\cdot du$ has negative
+curvature somewhere on each component. On an open surface every
+proper smooth strictly short map into $\mathbb R^m$ is approximable
+in the fine $C^1$ topology by proper smooth strictly short embeddings
+with $F$ immersive.
+In both cases $F$ is strictly short for $g-du\cdot du$.
+\end{proposition}
+
+\begin{proof}
+On the compact domain first multiply the given map by $1-\eta$ for
+small $\eta>0$. In sufficiently small convex coordinate balls the
+metric norms at any two points, identified by translation, differ
+by factors bounded by $1+\varepsilon$, with
+$(1-\eta)(1+\varepsilon)<1$. Convolve in each ball on a smaller
+ball, using a nonnegative mollifier of integral one. At any point
+$p$ of the smaller ball the derivative of the convolution along
+$v$ has norm at most $(1-\eta)(1+\varepsilon)|v|_{g(p)}$.
+Indeed, estimate the translated difference quotients using the
+lengths of the coordinate segments. Glue these maps with a finite
+smooth partition of unity on the smaller balls. In the sum of
+terms differentiating the partition functions we can subtract
+the scaled map from each local approximation, since the differentials
+of the weights sum to zero. Thus these terms tend uniformly to zero.
+This yields smooth strictly short maps arbitrarily close to the
+original one.
+
+In either setting strict shortness persists in a sufficiently fine
+$C^1$ neighborhood. For a proper map also require value error below
+one, so the perturbed map remains proper. Apply jet and multijet
+transversality in this neighborhood
+\cite[Ch.~II, \S4 and Theorem~5.4]{GG} (on an open surface, exhausting
+the distinct-point configuration space by compact sets and varying jets
+on disjoint coordinate neighborhoods with compact supports). Rank one
+and rank zero of the first four coordinates of the derivative have
+codimensions three and eight in the full first jet space. Both strata
+are therefore avoided. Equal values of the full map at two distinct
+points impose $m>4$ conditions on pairs of zero jets, so the map can
+also be chosen injective. The resulting proper injective immersion is an
+embedding. Strict shortness of the full map says exactly that
+$g-du\cdot du-\gamma(F)$ is positive definite, where
+$\gamma(F)=F^*\delta_4$.
+
+For a closed component choose a point $p$ and coordinates $x$ there
+centered at $p$. Add to $u$ the function
+\[
+   \tfrac12 t |x|^2\omega(x/\rho)e_1 ,
+\]
+where $e_1$ is the first extra coordinate vector and $\omega$ is a
+smooth cutoff equal to one near zero and supported in the unit ball.
+The value and first derivative at $p$ are unchanged. Both $U_{11}$
+and $U_{22}$ increase by $te_1$, while $U_{12}$ is unchanged.
+By Lemma~\ref{lem:residual} the new curvature times the determinant
+at $p$ is a quadratic in $t$ with leading coefficient $-Q_{11}<0$.
+Choose $t$ large, then $\rho$ small. The $C^1$ change is
+$O(t\rho)$, so strict shortness and embeddedness persist, and
+$F$ has not changed. Do this separately on the finitely many
+components.
+\end{proof}
+
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+In the closed case use the extension criterion of Section~\ref{sec:core}
+and Proposition~\ref{prop:assembly} when the Euler number vanishes,
+and Proposition~\ref{prop:negative} when curvature is negative somewhere.
+Here there are no extra coordinates.
+
+If $M$ is open, then the normal bundle of every immersion of $M$ in
+$\mathbb R^4$ has a unit section. Indeed a connected noncompact surface
+is homotopy equivalent to a graph \cite[Theorem~2.2]{NapierRamachandran}. So the
+bundle is isomorphic to the pullback of a bundle over the graph. Over a graph
+there is a unit section: choose it at the vertices and extend it along the
+edges, which is possible because the circle is connected. Its pullback is a
+continuous unit section, and it can be smoothed. Thus
+Proposition~\ref{prop:assembly} applies also in this case.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:four}]
+For the open assertions apply Theorem~\ref{thm:four} to
+Proposition~\ref{prop:shortstart} with the tolerances given there.
+For closed surfaces of negative Euler characteristic, Gauss--Bonnet
+gives a point of negative curvature. Every closed surface has a smooth
+embedding in $\mathbb R^4$ (for instance by applying
+Lemma~\ref{lem:heightlift} to a Morse function with distinct critical
+values, or by Whitney's theorem \cite[Theorem~5]{Whitney}), and multiplication by
+a sufficiently small positive scalar makes any chosen embedding strictly
+short without changing its isotopy class. This gives the assertion about
+every isotopy class whenever the metric has a point of negative curvature.
+
+By the classification of surfaces, the remaining closed surfaces
+besides the projective plane are the sphere, torus and Klein bottle.
+For the first two use ordinary embeddings in $\mathbb R^3$ with the
+fourth direction as unit normal. For the Klein bottle use the lift
+from \cite[Lemma~4.2]{WP}. Explicitly in coordinates with
+$(u+2\pi,v)\sim(u,-v)$ and $v$ taken modulo $2\pi$, rotate
+$(\sin v,\sin 2v)$ through $u/2$ to obtain $(a,b)$. The map
+\[
+ ((3+a)\cos u,(3+a)\sin u,b,\cos v)
+\]
+embeds: the first two coordinates recover $u$ modulo $2\pi$, and
+after choosing a representative one recovers $\sin v$ and $\cos v$.
+The first three coordinates immerse, since the planar figure eight
+has nonvanishing derivative and $3+a>0$. The normal projection of
+the fourth direction never vanishes. Scale and use
+Theorem~\ref{thm:four} in each case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+Apply Proposition~\ref{prop:generic} and keep the extra coordinates
+$u$ fixed. On each closed component apply
+Proposition~\ref{prop:negative} to $F$ with the metric $\bar g=g-du\cdot du$.
+The finitely many different lifted components remain disjoint by
+taking the errors smaller than one third of their minimum pairwise
+separation when there is more than one. On open surfaces the projected
+immersion has a smooth unit normal by the argument above (constructed
+separately on each connected component).
+Apply Proposition~\ref{prop:assembly} to the whole open surface with
+metric $\bar g$, keeping the total error below one as well as below the
+prescribed tolerance to retain properness. In either case
+$\gamma(F')=\bar g$ makes $(F',u)$ isometric for $g$.
+
+For existence on a connected closed surface start with a constant
+map. For a connected open surface use Corollary~\ref{cor:four}.
+The embeddings may all be taken in arbitrarily small balls:
+for the open case scale down the bounded strictly short initial map
+before approximating it. Place distinct components in disjoint
+locally finite open balls. There are at most countably many components.
+Since the open balls are pairwise disjoint and locally finite, each
+component image is the intersection of the full image with its
+corresponding open ball; hence the resulting map has a continuous
+inverse on its image, even when compact and noncompact components
+occur together.
+
+Finally, the round projective plane has no smooth isometric embedding in
+$\mathbb R^4$, as we saw in Section~\ref{sec:why}. This proves the lower bound.
+\end{proof}
+
+Theorem~A also holds for surfaces with several components, even with infinitely many.
+
+\begin{proposition}\label{prop:components}
+Let $(M,g)$ be a smooth Riemannian surface without boundary. If no component is a
+projective plane whose curvature is nonnegative everywhere, then $(M,g)$ has a
+smooth isometric embedding in $\mathbb R^4$.
+\end{proposition}
+
+\begin{proof}
+There are at most countably many components $M_0,M_1,\ldots$ We first show that
+each $M_i$ has a smooth isometric embedding into the open unit ball of
+$\mathbb R^4$.
+
+We claim that $M_i$ has a bounded strictly short embedding $f_i$ in
+$\mathbb R^4$ that satisfies one of the three conditions of
+Theorem~\ref{thm:four}. If $M_i$ is open, take the bounded embedding of
+Proposition~\ref{prop:shortstart}. If $M_i$ is closed and its curvature is
+negative somewhere, take any smooth embedding in $\mathbb R^4$ and multiply it by
+a small positive number. In the remaining case $M_i$ is closed, is not a
+projective plane, and has nonnegative curvature. By the Gauss--Bonnet theorem it
+is a sphere, a torus or a Klein bottle, and we take the embedding with normal
+Euler number zero from the proof of Corollary~\ref{cor:four}, also multiplied by
+a small positive number.
+
+If we multiply $f_i$ by a number in $(0,1]$, it remains a strictly short
+embedding, and the condition of Theorem~\ref{thm:four} remains true. So we may
+assume $|f_i|<1/2$. Theorem~\ref{thm:four} with $\eta=1/2$ gives an isometric
+embedding of $M_i$ into the open unit ball.
+
+Now translate the image of $M_i$ by the vector $(4i,0,0,0)$. It lies in the open
+ball of radius $2$ around this point. These balls are pairwise disjoint, so the
+translated embeddings together form an injective isometric immersion $f$ of $M$.
+Each ball meets $f(M)$ exactly in the image of one component. Hence this image is
+open in $f(M)$, and the inverse of $f$ is continuous. So $f$ is an embedding.
+\end{proof}
+
+\section{Projective planes with flat points}\label{sec:flat}
+Theorem~A and the argument of Section~\ref{sec:why} leave one case in $\mathbb R^4$: a
+projective plane whose curvature is nonnegative and vanishes somewhere. The
+argument still says something here. By
+\eqref{eq:gaussintro} the mean curvature vector $H$ can only vanish where
+$K=0$, so the zeros of $K$ have to carry the whole normal Euler number $\pm2$.
+We show that one nondegenerate zero cannot do this and that two can.
+A zero $p$ of $K\ge0$ is \emph{nondegenerate} if the Hessian of $K$ at $p$ is
+positive definite.
+
+\begin{proposition}\label{prop:onezero}
+Let $g$ be a smooth metric on the projective plane with $K>0$ except at one
+point $p$, and suppose that $p$ is a nondegenerate zero of $K$. Then $g$ has no
+smooth isometric embedding in $\mathbb R^4$.
+\end{proposition}
+
+\begin{proof}
+Suppose that there is such an embedding. Its normal Euler number is $\pm2$ by
+\cite{Massey}. We count the zeros of $H$ with the paired orientations of
+Section~\ref{sec:core}, so it does not matter that the surface is not orientable. In
+particular $H$ has a zero. By \eqref{eq:gaussintro} this zero is $p$,
+there is no other one, and all of $B$ vanishes at $p$. We
+differentiate \eqref{eq:gaussintro} twice at $p$ in the direction of a
+tangent vector $v\ne0$. Since $B(p)=0$, we obtain
+\[
+ \tfrac12\operatorname{Hess}K(v,v)=|\nabla_vH|^2
+ -\bigl|\tfrac12\nabla_v(B_{11}-B_{22})\bigr|^2-|\nabla_vB_{12}|^2 .
+\]
+The left side is positive, so $\nabla_vH\ne0$ for every $v\ne0$. Thus the
+linear map $v\mapsto\nabla_vH$ from the tangent plane to the normal plane at
+$p$ is invertible, and $H$ has index $\pm1$ at $p$. This is the only zero of
+$H$, so the normal Euler number is $\pm1$, a contradiction.
+\end{proof}
+
+By a theorem of Kazdan and Warner \cite[Theorem~5.6]{KazdanWarner}, every smooth function
+on the projective plane that is positive somewhere is the curvature of some
+metric. At a zero of $K\ge0$ the Hessian does not depend on the metric. So metrics as
+in Proposition~\ref{prop:onezero} exist.
+
+\begin{proposition}\label{prop:twozeros}
+There is a smooth metric on the projective plane that has $K>0$ except at two
+points, both of them nondegenerate zeros of $K$, and that has a smooth
+isometric embedding in $\mathbb R^4$.
+\end{proposition}
+
+The proof is in Appendix~\ref{sec:appendix}. We follow Section~\ref{sec:core}, with the
+graph of $z\mapsto|z|^2z$ over the complex plane in place of the disks of negative
+curvature. At the origin its curvature has a nondegenerate zero, and its mean curvature
+vector has a zero of index one. Two such points carry the normal Euler number~$2$. We
+only have to find one metric. So approximate corrections are enough, as long as they
+change nothing near the two points: elsewhere $K>0$, and this survives small errors.
+
+Near a nondegenerate zero of $K$ there is no local obstruction, to any order.
+
+\begin{proposition}\label{prop:formal}
+Let $g$ be a smooth metric near a point $p$ with $K\ge0$, and let $p$ be a
+nondegenerate zero of $K$. Then there is an immersion $f$ of a neighborhood of $p$ into
+$\mathbb R^4$ such that $f^*\delta_4-g$ vanishes to infinite order at $p$ and
+the mean curvature vector of $f$ has an isolated zero at $p$. We can choose its index to
+be $1$ or $-1$.
+\end{proposition}
+
+The proof is in Appendix~\ref{sec:appendix}. We compare Taylor coefficients in the Gauss
+equation. In each degree this gives a linear equation for the next coefficients of the map,
+and this equation always has a solution.
+
+\section{Discussion}\label{sec:discussion}
+We have determined which connected surfaces embed in $\mathbb R^4$ for every smooth
+metric. For a single metric one case remains open.
+
+\begin{question}\label{q:rp2}
+Which projective planes with $K\ge0$ embed smoothly and isometrically in
+$\mathbb R^4$?
+\end{question}
+
+If $K>0$ everywhere, or if $K$ has one zero and this zero is nondegenerate, there is
+no such embedding. We expect that nothing else is in the way when all zeros are
+nondegenerate.
+
+\begin{conjecture}\label{conj:nondeg}
+Let $g$ be a smooth metric on the projective plane with $K>0$ except at finitely
+many points, all of them nondegenerate zeros of $K$. If there are at least two
+such points, then $g$ has a smooth isometric embedding in $\mathbb R^4$.
+\end{conjecture}
+
+Two zeros can carry the normal Euler number, one unit each. A third zero need not be
+an obstacle, because $H$ need not vanish at a zero of $K$. Indeed, take $\kappa xy$ with
+$\kappa\ne0$ as the fourth coordinate near such a point, in normal coordinates $(x,y)$.
+By Lemma~\ref{lem:residual} the metric that is left for the other three coordinates
+has curvature $\kappa^2>0$ at the point. So it embeds locally in $\mathbb R^3$ with a
+definite second fundamental form, and $H\ne0$ there. By
+Proposition~\ref{prop:formal} there is no local obstruction at any of these zeros, to
+any order.
+At
+least two things are missing: an exact local solution for a given metric near such a
+zero, where the second fundamental form vanishes, and an exact correction in the
+presence of these points.
+
+The other case that Theorem~\ref{thm:four} leaves out is the flat Klein
+bottle. It embeds isometrically in $\mathbb R^4$ by Theorem~A, and our proof
+gives an embedding with normal Euler number zero.
+
+\begin{question}\label{q:klein}
+Does a flat Klein bottle have a smooth isometric embedding in $\mathbb R^4$
+with normal Euler number $\pm4$?
+\end{question}
+
+Our method is special to surfaces, because the Correction Theorem is. For manifolds of
+dimension three the best dimension is not known. By a theorem of Gromov, every compact Riemannian
+three-manifold embeds isometrically in $\mathbb R^{13}$ \cite[p.~305]{GromovPDR} (see also \cite[p.~17]{DAmbra}).
+
+\begin{question}\label{q:three}
+What is the least $m$ for which every compact smooth Riemannian
+three-manifold has a smooth isometric embedding in $\mathbb R^m$?
+\end{question}
+
+\appendix
+\section{Postponed proofs}\label{sec:appendix}
+
+\begin{proof}[Proof of Lemma~\ref{lem:decomposition}]
+We adapt \cite[Lemma~3.1]{WP} and \cite[Lemma~9.2]{OAI}.
+Take a locally finite partition by squares $\sum_l\rho_l^2=1$ with
+$\rho_l\ge0$ smooth and compactly supported in relatively compact
+open sets $U_l$ whose closures are locally finite. For the ordinary
+case use $\psi=1$. In block $l$ consider the metrics
+\[
+ G_{l,t}=\gamma+\Big(\sum_{a<l}\rho_a^2+t\rho_l^2\Big)\psi h,
+ \qquad 0\le t\le1.
+\]
+On $\overline U_l$ these have bounded first derivatives in fixed compact
+charts and a common positive lower bound. At a point of the support of
+$\rho_l$ take three covectors separated by $120$ degrees in an
+$h$-orthonormal coframe. Their squares form a basis in which
+$h$ has coefficients $2/3$. In centered coordinates $w$ use the phases
+$\alpha\cdot w+\mu|w|^2/2$ with these linear parts. Increasing $\mu$ and
+then shrinking the disk gives positive Hessians for all $G_{l,t}$, with
+strict margins for the basis and its coefficients on a slightly larger
+disk. Each phase can be completed to coordinates using a linear function,
+by the inverse function theorem. Use finitely many such disks in $U_l$
+covering the support, and let $\Lambda_{\nu r}$ be the coefficient forms
+in the corresponding bases, with $\nu$ indexing disks and $r$ the three
+directions. Choose smooth cutoffs $\omega_\nu$ positive precisely on their
+disks, with $\sum_\nu\omega_\nu^2=1$ near the support of $\rho_l$.
+For instance normalize flat disk bumps by the square root of their
+squared sum plus a smooth square vanishing near that support and positive
+off the disk union.
+
+One cycle with factors $\rho_l\omega_\nu$ and functionals
+$\Lambda_{\nu r}$ represents the operator $\rho_l^2\mathrm{Id}$.
+Replace $\rho_l$ in the factors by $\rho_l+\beta$ for small $\beta>0$,
+dilate each resulting factor slightly about its disk center and allow small
+independent perturbations of the linear phase parts, retaining the original
+$\Lambda_{\nu r}$. The cycle operator $\mathcal A_{lc}$ for cycle $c$ is now
+arbitrarily close to $\rho_l^2\mathrm{Id}$ in $C^1$, by smooth dependence.
+Use $N_l$ such cycles with common error bound $e_l$ and put
+\[
+ \mathcal A=\sum_l N_l^{-1}\sum_{c=1}^{N_l}\mathcal A_{lc},\qquad
+ \ell_i=N_l^{-1}\Lambda_{\nu r}\circ\mathcal A^{-1}
+\]
+for the corresponding perturbed factor $b_i$ and phase $x_i$.
+For small errors $\mathcal A$ is invertible and \eqref{eq:signed} follows.
+On $\overline U_l$ the $C^1$ error of $\mathcal A$ from the identity is bounded
+by a fixed constant times $\sum_{a:\overline U_a\cap\overline U_l\ne\varnothing}e_a$.
+The same bound holds for $\mathcal A^{-1}$, by differentiation of the inverse.
+The partial metric after $c$ whole cycles of block $l$ therefore differs
+from $G_{l,c/N_l}$ by at most a constant times that same sum in $C^1$.
+A partial cycle adds at most $C_l/N_l$, since the number and norms of
+the terms in one cycle have fixed bounds.
+Choose all $e_a$ small enough to retain positivity of the coefficients
+and half the available Hessian margins. This is possible since each error
+enters only finitely many bounds. Then choose each $N_l$ large enough
+for the remaining margins. All comparisons precede the final perturbations.
+
+Independent generic choices of radii give transversality
+and no triple point by Sard's theorem on pairs and triples of squared
+radius functions. With the boundaries fixed, the derivative of a phase
+along any regular arc in its chart varies surjectively with its linear
+part. Hence the restrictions, including to its own circle, have only
+nondegenerate critical points there for almost every choice. Compactness
+in a slightly larger chart gives finiteness. At the finitely many later
+crossings in each disk a forbidden parallelism excludes an affine line
+of linear parts. Countably many such conditions can be imposed by taking
+independent absolutely continuous choices in the allowed neighborhoods.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:jets}]
+Take $L=\varnothing$ when no region is prescribed.
+For a normal perturbation $W$ written in a fixed smooth local normal frame,
+suppose its coefficients and their first and second derivatives are
+$O(r^2),O(r),O(1)$, respectively, on a compact chart. Write lower indices
+for coordinate derivatives. Since $W$ is normal,
+$\langle F_i,W_j\rangle=-\langle F_{ij},W\rangle$, and therefore
+\[
+ \gamma(F+W)_{ij}-\gamma(F)_{ij}
+   =-2\langle F_{ij},W\rangle+\langle W_i,W_j\rangle .
+\]
+In the first derivatives of the right side, second derivatives of $W$ occur
+only in products with a first derivative of $W$, which is $O(r)$. So the metric
+changes by $O(r)$ in $C^1$.
+
+Mark all crossings and all tangencies of the fields with their own
+circles. This set is locally finite. At the marked points outside $L$
+prescribe $B_F(v,w)=\gamma(F)(v,w)n$ by adding the normal quadratic
+Taylor correction with that second-jet difference, cut off on small
+pairwise disjoint coordinate balls avoiding $L$. Use locally finite balls
+and a scaled cutoff equal to one near each center. The value and first
+derivative at the center are unchanged. Here $Q(v,w)=|v|_{\gamma(F)}^2
+|w|_{\gamma(F)}^2$ for all nonzero $v,w$. The preceding estimate applies
+with $r$ the ball radius. Transport the normal by projection. All marked
+points now have the strict crossing inequalities when applicable and
+positive pure pairings on short surrounding arcs. The protected points
+retain their original inequalities.
+
+Along each circle choose a smooth $0\le\lambda\le1$ vanishing near
+the marks and $L$, equal to one except where $\langle A(Y_i),n\rangle>0$.
+Write $Y=Y_i$. In arc coordinates $(s,v)$ with the circle given by $v=0$
+we have $dv(Y)\ne0$ on the support of $\lambda$. Add the normal field
+with coefficients given by
+\[
+ W(s,v)=\frac{v^2}{2}\omega(v/r)\lambda(s)
+ \frac{\gamma(F)(Y,Y)n-A(Y)}{dv(Y)^2}\bigg|_{(s,0)},
+\]
+where the quotient is extended in a smooth normal frame and $\omega$ is a
+compactly supported smooth cutoff equal to one near zero. Use a partition
+of unity in $s$ when several frames or charts are needed. Bands for
+different circles may be chosen disjoint, locally finite, avoiding $L$
+and all other circles. On the circle $W$ and $dW$ vanish, so the new
+pure vector is exactly $(1-\lambda)A(Y)+\lambda\gamma(F)(Y,Y)n$.
+It pairs positively with $n$. Choose the widths after fixing the arc
+cutoffs and denominators, using the same $O(r)$ metric estimate.
+The strict crossing inequalities were left unchanged.
+
+The immersion jets with $B_F=0$ have codimension six, since the normal
+projections of the three symmetric second derivatives can be prescribed
+freely. By jet transversality \cite[Ch.~3, Theorem~2.8]{Hirsch},
+an arbitrarily fine $C^2$-small smooth perturbation avoids these jets.
+To do this relatively, choose an open neighborhood of the circles and
+$L$ where $B_F$ is already nonzero. Multiply the perturbation by a smooth
+cutoff vanishing near that closed set and equal to one outside a smaller
+neighborhood whose closure lies in the first. On this closure choose
+the perturbation sufficiently small in the fine topology, accounting
+for the fixed cutoff derivatives, so that the tensor stays nonzero.
+All changes can be taken within the strong $C^1$ neighborhood preserving
+the embedded lift \cite[Ch.~2, Theorem~1.4]{Hirsch}. On a closed
+surface straight interpolation in a sufficiently small such neighborhood
+is an isotopy.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:localnegative}]
+Take the fourth coordinate $w=\epsilon\kappa xy$ up to translation.
+The metric $b=g_\delta-dw^2$ is positive definite near $p$ and
+$K_b(p)=-\kappa^2$. Indeed $dw(p)=0$ and, by the Gauss equation
+for the graph in $(D,b)\times\mathbb R$, $K_g(p)=K_b(p)+
+\det D^2w(p)$. Shrink to a rectangle where $\Delta=-K_b\det b>0$.
+Seek the second form of an immersion of $b$ in three-space in the
+form
+\[
+ \begin{pmatrix}L&P\\P&N\end{pmatrix},\qquad
+ N=(P^2-\Delta)/L,\qquad L(x,0)=\kappa,\quad P(x,0)=0 .
+\]
+The Codazzi equations give a first-order system, in which $y$ plays the part of time:
+\[
+ \partial_y\binom{L}{P}=
+ \begin{pmatrix}0&1\\-N/L&2P/L\end{pmatrix}
+ \partial_x\binom{L}{P}+f(x,y,L,P).
+\]
+Here $f$ consists of the Christoffel terms and $(0,-\Delta_x/L)$,
+smooth for $L>0$. The variables $(P\pm\sqrt\Delta)/L$ diagonalize it.
+Their gradients in $(L,P)$ are proportional to
+$(-(P\pm\sqrt\Delta)/L,1)$, left eigenvectors for the opposite speeds
+$(P\mp\sqrt\Delta)/L$. They give invertible coordinates for $L>0$.
+Thus the system is symmetric hyperbolic in these variables.
+
+We apply \cite[\S5.1, Theorem 5.1.B and
+Propositions 5.1.C--E]{Taylor} on a spatial circle. Extend the positive
+$\Delta$ and the Christoffel coefficients smoothly, keeping $\Delta>0$, and
+truncate the nonlinearities outside a neighborhood of the initial
+range on which the two speeds are separated. The extended
+coefficients need not come from a metric outside the rectangle.
+The data for the diagonal variables there are the corresponding
+$\pm\sqrt\Delta/\kappa$ at $y=0$. Restrict the solution to a smaller
+rectangle where no truncation acts. To see the asserted uniformity,
+first obtain a smooth unperturbed solution on such a closed strip,
+shortening time to keep strict margins on the whole circle.
+For any fixed family of perturbations extend their differences with
+a cutoff equal to one on the smaller rectangle. Use
+$\delta=a\sin\tau$ with $\tau$ an extra spatial circle and zero
+principal matrix in that direction. As $a\to0$ the coefficients and
+data converge smoothly on this fixed domain. The local existence
+interval from the Sobolev estimate in the proof of Theorem 5.1.B
+is uniform for bounded initial $H^s$ norms and bounded coefficient
+derivatives through the fixed orders used there ($s$ an integer
+greater than $3$). Equivalently, on a bounded $H^s$ ball subtract
+the unperturbed system and apply the same differentiated energy
+estimate: the difference norm satisfies
+$D^+\|S_a-S_0\|_{H^s}\le C(\|S_a-S_0\|_{H^s}+O(a))$,
+since the differentiated forcing involving the smooth $S_0$ is
+bounded there. Gronwall and the continuation criterion keep the
+solution on the chosen shorter strip in both time directions.
+Higher regularity then persists there by the same criterion.
+For a fixed sufficiently small $a>0$, smoothness in $\tau$ gives
+smooth dependence near $\delta=0$, with the original solution at zero
+by uniqueness. This ordering permits cutoffs with arbitrarily large
+but fixed higher derivatives.
+
+For the resulting forms Gauss and Codazzi are exact. Integrate the
+Gauss--Weingarten equations with the prescribed initial frame on the
+simply connected rectangle. Their compatibility follows from these
+equations, and the resulting two tangent columns form a closed
+vector-valued one-form by symmetry of the Christoffel symbols and
+second form. Its integral, augmented by $w$, gives $I_\delta$.
+All frame integrations depend smoothly on the parameter. At the center
+$dw=0$, $L=\kappa$, $P=0$ and $\Delta=\kappa^2$, hence $N=-\kappa$. So the
+unit normal in three-space contributes $\kappa(v_1^2-v_2^2)$ to $B_I(v,v)$, and
+the fourth coordinate contributes $D^2w(v,v)=2\epsilon\kappa v_1v_2$. This is
+the specified second form.
+Projection onto the initial tangent plane is a local diffeomorphism
+and is injective on a sufficiently small disk by closeness of its
+derivative to the identity.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:heightlift}]
+On each regular level we arrange that $X$ embeds its circles as an
+unlink, that is, a link isotopic to round circles in disjoint balls.
+Properness and nondegeneracy give finitely many critical points in
+each compact height interval. Choose disjoint, locally finite closed
+intervals about the critical values, with regular endpoints. We may
+make these as small as needed.
+
+On an interval without critical values a vector field lifting
+$\partial/\partial \phi$ gives product coordinates, by compactness over
+compact subintervals. We use this observation also on pieces with
+side boundary transverse to the levels, choosing the field tangent
+to that boundary. See \cite[Lemma~2.2 and the proof of Theorem~3.1]{Milnor}
+for the Morse coordinates and flow argument. At a minimum or maximum
+use the two Morse coordinates as planar coordinates in a separate
+ball. This creates or removes a round circle. The other circles
+continue by a product.
+
+At a saddle use a coordinate disk on which $\phi=c+x^2-y^2$, with
+$c$ the critical value. Over a sufficiently small interval about $c$
+the levels meet its boundary transversely in four points. In the
+disk take $X=(x,y,0)$. In a collar of the circle bounding the disk,
+the height and radius are coordinates near each of the four tracks.
+We may straighten the four short level arcs there to fixed radial
+segments by planar diffeomorphisms depending smoothly on height.
+Indeed, in four disjoint angular sectors subtract the difference
+between the current angle of the arc and its angle at height $c$,
+using a cutoff equal to one near the track and the boundary circle.
+The difference is small in $C^1$ in the planar variables after
+shrinking the height interval. This change is supported away from
+the saddle. Acting by a smooth family of diffeomorphisms in the
+slices preserves the embedding into the product with the height line.
+
+Outside the disk we have a product of the interval with two arcs and
+possibly some circles. Use the radius as fiber coordinate at the
+ends of the arcs, extending the height lift at fixed radius from the
+collars by a partition of unity. The two arcs prescribe a matching of
+the four endpoints. Realize them outside the planar disk, continuing
+the radial segments smoothly. For either noncrossing matching take
+disjoint planar arcs. For the third matching take arcs with just one
+transverse crossing in projection, raising a short segment of one
+arc in the third coordinate there. The two regular resolutions inside
+the disk give the two noncrossing matchings. In the third case either
+resolution thus gives a single circle with a one-crossing diagram,
+an unknot by removal of a curl. In the planar cases the resulting
+circles form an unlink. Place all remaining circles in separate
+balls. These choices give a smooth lift across the whole critical
+interval, including the critical point where the two planar
+coordinates give full rank.
+
+In product coordinates at the regular ends, make the families of
+level embeddings constant near each end by reparametrizing their
+time variable, keeping the height coordinate unchanged. On intervening
+regular intervals join the prescribed parametrized unlinks by a
+smooth isotopy constant near the endpoints. Such an isotopy exists
+even when the product identification permutes or reverses circles.
+One can move disjoint small balls to permute round circles, rotate
+a ball through a half turn to reverse a circle, and isotope any
+orientation-preserving parametrization to the identity by interpolating
+increasing lifts on the line. On an infinite final regular interval
+continue by a product. Local finiteness gives a smooth map on $M$.
+The lift is an injective immersion by the level embeddings and the
+critical charts. It is proper because its first coordinate is proper.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:twozeros}]
+We follow Section~\ref{sec:core}, with flat points in place of the points of
+negative curvature. We only have to find one metric, so we may correct the metric
+approximately, as long as we change nothing near the two flat points.
+
+\emph{A flat point of index one.} Let $I(z)=(z,|z|^2z)$, a graph over
+$\mathbb C=\mathbb R^2$ in $\mathbb C^2=\mathbb R^4$. If we rotate both
+coordinates by the same angle, the graph is preserved. So the induced metric is
+rotationally symmetric. Let $T$ be the angular unit vector. Up to $O(|z|^3)$ the
+second fundamental form is the second derivative of $|z|^2z$, and this gives
+\[
+ H=4z+O(|z|^3),\qquad B(T,T)=2z+O(|z|^3),\qquad K=8|z|^2+O(|z|^4).
+\]
+So near the origin $K>0$ except at the origin, which is a nondegenerate zero. On
+small circles the normal direction of $B(T,T)$ turns once.
+
+\emph{The metric.} We replace small disjoint disks around two points of the round
+projective plane by a rotationally symmetric metric $dr^2+J(r)^2d\theta^2$ that
+agrees with $I^*\delta_4$ near the center and has $K>0$ away from it. This is
+possible. Indeed $J''=-KJ$, the number $J^2+(J')^2$ is one for the round metric,
+and
+\[
+ \bigl(J^2+(J')^2\bigr)'=2JJ'(1-K).
+\]
+Near the center $K<1$, so this number first grows above one. Then we let $K$
+exceed one on a short interval until the number is one again, and from there on we
+take $K=1$. If the disks are small, then $J'>0$ on them. Call the resulting metric
+$g$.
+
+\emph{The starting map.} We orient $\mathbb R^4$ so that the angular normal of $I$ has
+degree one at the origin. By \cite{Massey} there is an embedding of the projective
+plane in $\mathbb R^4$ with normal Euler number $2$, if we take a mirror image when
+necessary. Scaled down, it is strictly short for $g$. We make the choices of Section~\ref{sec:core} at the two
+points, with $I$ in place of the solution of Lemma~\ref{lem:localnegative}. This
+time we keep $I$ and perturb the metric. We put
+\[
+ g'=g+\delta\Theta+\delta\psi g ,
+\]
+where $\Theta$ is the tensor of the fixed disks and $\psi$ is the
+cutoff. Near the two points $g'=g$, and beyond the two annuli $g'=(1+\delta)g$.
+On the annuli the curvature of $g$ has a positive minimum. Hence for small
+$\delta>0$ the curvature of $g'$ is positive except at the two points.
+
+The new immersion is $I\circ\Pi$, joined to the linear patch as before. Let $\gamma_0$ be
+its metric. For $r\le b_0$ we have $\gamma_0=g$. For $b_0\le r\le b_1/2$ we have
+$\gamma_0=\Pi^*g\le g$, because $R(r)\le r$, $R'\le1$ and $J$ is increasing. In the
+cutoff ring $\gamma_0=s^2g+O(b_1)<g$, since $s<1$ was fixed before $b_1$, and farther
+out the map is strictly short. So
+\[
+ g'-\gamma_0=\delta\Theta+\psi h,\qquad h>0,
+\]
+as in \eqref{eq:splitcore}. The angular normal has degree one at each of the two
+points. This degree does not depend on a local orientation of the surface, because
+with a tangent frame we also reverse the normal frame. The sum is the normal Euler
+number $2$, so this normal extends to the rest of the surface.
+
+\emph{The list of corrections.} As in the proof of
+Proposition~\ref{prop:negative} we obtain a finite list of disks whose closures
+miss the two points, and a decomposition $g'=\gamma(F)+\sum_ia_i^2dx_i^2$ with all
+hypotheses of Lemma~\ref{lem:prepared} but one: the second fundamental form
+vanishes at the two points. We use Lemma~\ref{lem:jets} here with a set $L$ that
+contains the two points, and $B\ne0$ holds on $L$ only away from them. This is
+enough, because the proof of the lemma changes nothing near $L$ and gives $B\ne0$
+everywhere else.
+
+\emph{Approximate corrections.} Only the exact step in the Correction Theorem needs a
+second fundamental form without zeros. In one step we use instead the finite
+expansion
+\[
+ f_z=F+\sum_{j=1}^3z^jU_j(F;x/z)
+\]
+of \cite[Lemma~7.2]{OAI}. That lemma is stated for a second fundamental form
+without zeros. But its proof takes place on $\overline D$, and it uses only that
+$F_y$ and $F_{yy}$ are independent there and that the loop has positive radius. In
+the same way \cite[Lemma~6.4]{OAI}, which gives the loop, uses only the Hessian
+condition, the boundary conditions on the circle of $D$ and the normal near
+$\overline D$. The map $f_z$ equals $F$ off $D$. Its metric is
+\[
+ \gamma(f_z)=\gamma(F)+a^2dx^2+E_z,
+\]
+where $E_z$ is supported in $\overline D$. It is a sum of fixed tensors times $z$ and
+$z^2$ and of terms $z^rR_r(x/z)$ with $r\ge3$. Two derivatives of $R_r(x/z)$ cost
+$z^{-2}$, so $E_z=O(z)$ in $C^2$. This is why we take three correctors.
+
+The map $f_z$ has the asymptotics \cite[(7.1)]{OAI}, and its curvature
+converges uniformly to that of $\gamma(F)+a^2dx^2$. The arguments of
+\cite[Section~8]{OAI} use the metric only through the curvature term of the Gauss
+equation, and their inequalities are strict. So they still apply, and the boundary
+conditions pass to the remaining circles. An embedding stays an embedding as in
+Lemma~\ref{lem:primitive}. We choose the parameters $z$ of the steps one after the
+other, each so small that the Hessian conditions of the later steps, which are strict,
+survive and that the sum of all errors is as small as we need.
+
+After finitely many steps we have an embedding with the metric $g'+E$. The tensor
+$E$ is supported in a fixed compact set that misses the two points, and it is as
+small as we like in $C^2$. On this set the curvature of $g'$ has a positive
+minimum. So the curvature of $g'+E$ is positive except at the two points, and near
+them the metric is still $g$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:formal}]
+Take normal coordinates $z=(z_1,z_2)$ at $p$, and let $q$ be the quadratic part of
+$K$ there. There is an invertible matrix $A$ with $q(z)=8(\det A)^2|Az|^2$. Indeed we
+can take $A=cS^{1/2}$ if $q(z)=\langle Sz,z\rangle$ and $8c^6\det S=1$. We look for
+$f=(X,h)$ with two normal coordinates $h=|Az|^2Az+O(|z|^4)$. We need
+$dX\cdot dX=g-dh\cdot dh$, so the metric on the right has to be flat. By
+Lemma~\ref{lem:residual} this means that
+\begin{equation}\label{eq:formal}
+ \langle QU_{11},U_{22}\rangle-\langle QU_{12},U_{12}\rangle=K\det g,
+ \qquad U=\nabla_g^2h .
+\end{equation}
+We solve this for the Taylor series of $h$ at $p$. Write $\varphi=|Az|^2Az$ and
+$h=\varphi+\sum_{m\ge4}h_m$ with $h_m$ homogeneous of degree $m$. In degree two
+\eqref{eq:formal} holds by the choice of $A$. In degree $m-1\ge3$ it has the form
+\[
+ L(h_m)=\langle\varphi_{11},(h_m)_{22}\rangle+\langle\varphi_{22},(h_m)_{11}\rangle
+ -2\langle\varphi_{12},(h_m)_{12}\rangle=r_m ,
+\]
+where $r_m$ depends only on $g$ and on $h_j$ with $j<m$. Indeed, in normal coordinates
+the Christoffel symbols are $O(|z|)$, and $dh=O(|z|^2)$. So $U=\partial^2h+O(|z|^3)$ and
+$Q=I+O(|z|^4)$, and $h_m$ enters first in degree $m-1$, only through $L$. So it is enough that $L$ maps
+onto the real homogeneous polynomials of degree $m-1$.
+
+Let first $A$ be the identity. In complex notation $\varphi=z^2\bar z$, and for
+$h=c\,z^{a+1}\bar z^b$ we find
+\[
+ L(h)=\operatorname{Re}\bigl(8(a+1)(2b-a)\,c\,z^a\bar z^b\bigr).
+\]
+A real polynomial of degree $a+b$ is a sum of real parts, where we need only one of the two
+monomials $z^a\bar z^b$ and $z^b\bar z^a$. The numbers $2b-a$ and $2a-b$ are not
+both zero unless $a=b=0$. Hence $L$ is onto in every degree $a+b\ge1$. For general
+$A$ replace $h$ by $h\circ A$. This multiplies $L$ by $(\det A)^2$ and composes
+the result with $A$.
+
+By Borel's theorem there is a smooth $h$ with this Taylor series. The metric
+$g-dh\cdot dh$ has curvature zero to infinite order at $p$. In normal
+coordinates the Taylor coefficients of a metric, apart from the leading ones, are
+polynomials without constant term in the derivatives of its curvature. So in its own
+normal coordinates $X$ at $p$ it agrees with $dX\cdot dX$ to infinite order. 
+The first and second derivatives of $h$ vanish at $p$, so the second fundamental form of
+$f=(X,h)$ is zero there. The curvature of $f^*\delta_4$ has the same Hessian at $p$ as
+$K$, because $f^*\delta_4-g$ vanishes to infinite order. Hence the argument in the proof of
+Proposition~\ref{prop:onezero} applies, and the mean curvature vector has an isolated
+zero of index $\pm1$ at $p$. If we compose $h$ with a reflection of the normal plane,
+then the metric does not change and the index changes its sign.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{AFLR}
+D.~Azagra, J.~Ferrera, F.~L\'opez-Mesas and Y.~Rangel,
+\emph{Smooth approximation of Lipschitz functions on Riemannian manifolds},
+J. Math. Anal. Appl. \textbf{326} (2007), 1370--1378.
+
+\bibitem{DAmbra}
+G.~D'Ambra, \emph{Isometric immersions and induced geometric structures},
+Rend. Circ. Mat. Palermo (2) Suppl. \textbf{59} (1999), 13--23.
+
+\bibitem{GG}
+M.~Golubitsky and V.~Guillemin,
+\emph{Stable Mappings and Their Singularities},
+Graduate Texts in Mathematics 14, Springer, 1973.
+
+\bibitem{Ghomi}
+M.~Ghomi, \emph{Open problems in geometry of curves and surfaces},
+last revised September~2, 2019,
+\url{https://ghomi.math.gatech.edu/Papers/op.pdf}
+
+\bibitem{GR}
+M.~L.~Gromov and V.~A.~Rokhlin,
+\emph{Embeddings and immersions in Riemannian geometry},
+Russian Math. Surveys \textbf{25} (1970), no.~5, 1--57.
+
+\bibitem{GromovPDR}
+M.~Gromov, \emph{Partial Differential Relations},
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 9, Springer, 1986.
+
+\bibitem{GromovSQ}
+M.~Gromov, \emph{Spaces and questions},
+Geom. Funct. Anal., Special Volume, Part~I (2000), 118--161.
+
+\bibitem{GromovNash}
+M.~Gromov, \emph{Geometric, algebraic, and analytic descendants of Nash isometric embedding theorems},
+Bull. Amer. Math. Soc. (N.S.) \textbf{54} (2017), 173--245.
+
+\bibitem{Gunther}
+M.~G\"unther, \emph{Zum Einbettungssatz von J.~Nash},
+Math. Nachr. \textbf{144} (1989), 165--187.
+
+\bibitem{Hirsch}
+M.~W.~Hirsch,
+\emph{Differential Topology},
+Graduate Texts in Mathematics 33, Springer, 1976.
+
+\bibitem{KazdanWarner}
+J.~L.~Kazdan and F.~W.~Warner,
+\emph{Existence and conformal deformation of metrics with prescribed Gaussian and scalar curvatures},
+Ann. of Math. \textbf{101} (1975), 317--331.
+
+\bibitem{Kitamura}
+K.~Kitamura, \emph{Smooth isometric embeddings of closed orientable surfaces in four-space},
+public draft 1, 9 October 2026,
+\url{https://github.com/KitaKen1/smooth-isometric-embeddings-r4/blob/main/PDF/smooth-isometric-embeddings-r4.pdf}
+
+\bibitem{Kuiper}
+N.~H.~Kuiper, \emph{On $C^1$-isometric imbeddings. I},
+Nederl. Akad. Wetensch. Proc. Ser. A \textbf{58} (1955), 545--556.
+
+\bibitem{Massey}
+W.~S.~Massey, \emph{Proof of a conjecture of Whitney},
+Pacific J. Math. \textbf{31} (1969), 143--156.
+
+\bibitem{Milnor}
+J.~Milnor,
+\emph{Morse Theory},
+Annals of Mathematics Studies 51, Princeton University Press, 1963.
+
+\bibitem{NadirashviliYuan}
+N.~Nadirashvili and Y.~Yuan, \emph{Counterexamples for local isometric embedding},
+preprint, 2002, \url{https://arxiv.org/abs/math/0208127}
+
+\bibitem{NapierRamachandran}
+T.~Napier and M.~Ramachandran, \emph{Elementary construction of exhausting subsolutions of elliptic operators},
+Enseign. Math. (2) \textbf{50} (2004), 367--390,
+\url{https://arxiv.org/abs/math/0405533}
+
+\bibitem{NashC}
+J.~Nash, \emph{$C^1$ isometric imbeddings},
+Ann. of Math. \textbf{60} (1954), 383--396.
+
+\bibitem{Nash}
+J.~Nash, \emph{The imbedding problem for Riemannian manifolds},
+Ann. of Math. \textbf{63} (1956), 20--63.
+
+\bibitem{OAI}
+OpenAI, \emph{Smooth isometric immersions of closed surfaces into Euclidean four-space},
+23 September 2026, manuscript 333 in the OpenAI mathematics collection,
+\url{https://github.com/openai/math/blob/main/preprints/Smooth-isometric-immersions-of-closed-surfaces-into-Euclidean-four-space-September-23-2026/paper.pdf}
+
+\bibitem{Taylor}
+M.~E.~Taylor, \emph{Pseudodifferential Operators and Nonlinear PDE},
+Progress in Mathematics 100, Birkh\"auser, 1991,
+\url{https://mtaylor.web.unc.edu/wp-content/uploads/sites/16915/2018/04/NLIN.pdf}
+
+\bibitem{Whitney}
+H.~Whitney, \emph{The self-intersections of a smooth $n$-manifold in $2n$-space},
+Ann. of Math. (2) \textbf{45} (1944), 220--246.
+
+\bibitem{WPplane}
+P.~Wu and Q.~Peng, \emph{A smooth isometric embedding of the complete hyperbolic plane in Euclidean four-space},
+version 2.0.0, 6 December 2026,
+\url{https://doi.org/10.5281/zenodo.24865385}
+
+\bibitem{WP}
+P.~Wu and Q.~Peng, \emph{Smooth isometric embeddings of punctured surfaces and proper embeddings of Hadamard surfaces in Euclidean four-space},
+version 1.0.0, 6 December 2026,
+\url{https://doi.org/10.5281/zenodo.24866148}
+
+\end{thebibliography}
+\end{document}

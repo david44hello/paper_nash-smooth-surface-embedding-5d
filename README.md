@@ -1,23 +1,29 @@
-# Nash's Minimum Dimension to Embed Every Smooth Surface Without Stretching Equals 5
+# Every Surface Except the Projective Plane Embeds Smoothly in Four Dimensions Without Stretching or Shrinking
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (2026-12-23)  
+**Version:** `v4` (2026-12-24)  
 **Permanent record:** https://mathpreprints.org/PRQHV.DYASZ  
-**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25548884  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25607909  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25439183
 
 ## Abstract
 
-We prove that five is the least Euclidean dimension in which every smooth Riemannian surface without boundary admits a smooth isometric embedding. In every dimension at least five, every distance-nonincreasing map of a closed Riemannian surface to Euclidean space is a uniform limit of smooth isometric embeddings. On an open surface, for every proper smooth strictly short map into Euclidean space of dimension at least five and every positive continuous error tolerance, we obtain a proper smooth isometric embedding whose pointwise error is smaller than that tolerance. In four dimensions, for every smooth strictly short embedding of a connected surface and every positive continuous error tolerance, we obtain a smooth isometric embedding within that pointwise tolerance when the surface is open, the normal Euler number is zero, or the Gaussian curvature is negative somewhere; on closed surfaces we preserve the smooth isotopy class. Every connected open surface admits a bounded smooth isometric embedding into four dimensions extending to a topological embedding of its one-point compactification, and if complete also admits a proper smooth isometric embedding there. Every smooth metric on every connected closed surface other than the real projective plane embeds smoothly and isometrically in four dimensions. On the real projective plane, negative curvature somewhere suffices, whereas positive curvature everywhere gives the classical obstruction forcing the sharp universal dimension five; the nonnegative case with curvature zeros remains unclassified. Our proof combines the exact metric corrections from the four-dimensional immersion theorem with a localization of the normal Euler obstruction in disks of negative curvature and an injectivity-preserving construction that keeps additional coordinates fixed.
+Can every smooth Riemannian surface be embedded smoothly and isometrically in Euclidean four-space? We prove that the answer is yes for every connected surface, compact or not, other than the projective plane, and that four is the least such dimension. It is yes for the projective plane as well if the curvature is negative somewhere. By a theorem of Gromov and Rokhlin it is no if the curvature is positive everywhere. Together with a recent theorem of OpenAI on closed surfaces, this also answers a question of Gromov from 2000: every smooth Riemannian surface has a smooth isometric immersion in four-space. In dimension five and higher every Riemannian surface embeds, and every distance-nonincreasing map of a closed surface is a uniform limit of such embeddings. We start from an embedding that shortens all paths, and we add the missing length in steps that create no self-intersection. The steps need a unit normal field. Where the topology forbids one, we leave it undefined at finitely many points of negative curvature.
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/v3/lean (5 compared theorems checked with lake comparator using nanoda 0.4.32; Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000186&version=1). All 3 main results (Theorems 1.1 and 1.2, Corollary 1.3) and the RP^2 positive-curvature obstruction (22 audited declarations in total) are proved using only Lean's three standard axioms (no main argument of this paper is assumed) from 12 named results of the literature passed as theorem inputs (not formalized in Lean, and not custom Lean axioms): SmallIncrement (OpenAI, 2026), ExactCorrection (Wu–Peng, 2026) (2026 preprints not checked in Lean), NormalCoordinates, HyperbolicExistence/Uniqueness/Continuation (Taylor), MorseDensity (Hirsch; Golubitsky–Guillemin, including distinct critical values), HopfRinow, LipschitzSmoothing (Azagra–Ferrera–López-Mesas–Rangel), NonnegativelyCurvedSurfaces (Gauss–Bonnet and surface classification), WhitneyClosedSurfaces, and MasseyProjectivePlane (Massey, 1969; the lower bound in Theorem 1.1 and the positive-curvature obstruction use only Massey's theorem). Supporting results (Lemmas 2.2–2.5, 3.2, Proposition 4.4 on open surfaces, and Section 3.1 normal Euler number) are formalized in narrower forms that suffice; independence of the signed count from the normal field is not formalized (not needed for the main theorems), and nonnegative curvature with zeros on RP^2 remains unclassified.
+Lean 4 source: https://github.com/david44hello/paper_nash-smooth-surface-embedding-5d/tree/main/lean (5 compared theorems checked with lake comparator using nanoda 0.4.32). Theorems 1.1 and 1.2, Corollary 1.3 and the RP^2 positive-curvature obstruction (22 audited declarations in total) are proved using only Lean's three standard axioms (no main argument in their proofs is assumed) from 12 named results of the literature passed as theorem inputs (not formalized in Lean, and not custom Lean axioms): SmallIncrement (OpenAI, 2026), ExactCorrection (Wu–Peng, 2026) (2026 preprints not checked in Lean), NormalCoordinates, HyperbolicExistence/Uniqueness/Continuation (Taylor), MorseDensity (Hirsch; Golubitsky–Guillemin, including distinct critical values), HopfRinow, LipschitzSmoothing (Azagra–Ferrera–López-Mesas–Rangel), NonnegativelyCurvedSurfaces (Gauss–Bonnet and surface classification), WhitneyClosedSurfaces, and MasseyProjectivePlane (Massey, 1969; the lower bound in Theorem 1.1 and the positive-curvature obstruction use only Massey's theorem). Supporting results (Lemmas 2.2–2.5, 3.2, Proposition 4.4 on open surfaces, and Section 3.1 normal Euler number) are formalized in narrower forms that suffice; independence of the signed count from the normal field is not formalized (not needed for the main theorems). Theorem A of the paper is contained in Corollary 1.3. Propositions 5.1 (several components) and 6.1, 6.2 and 6.3 (projective planes with flat points) are new in version 4 and are not proved in Lean. Two statements of the abstract are not formalized either: that four is the least dimension for the surfaces that embed there (it follows from a theorem of Nadirashvili and Yuan), and the answer to Gromov's question on immersions (it combines Theorem A with the theorem of OpenAI on closed surfaces). Other documents in lean/ still carry the title of version 3; their theorem numbers are those of version 4, too.
+
+Theorem numbers as in version 4 of the paper.
+
+Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000186&version=1
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_nash-smooth-surface-embedding-5d/
 
 ## Contents
 
-- `paper/nash_smooth_surface_embedding_5d_v3.pdf`: the paper (v3, 17 pages).
-- `paper/nash_smooth_surface_embedding_5d_v3.tex`: its LaTeX source.
+- `paper/nash_smooth_surface_embedding_5d_v4.pdf`: the paper (v4, 26 pages).
+- `paper/nash_smooth_surface_embedding_5d_v4.tex`: its LaTeX source.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
@@ -26,7 +32,7 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, Apache License, Version 2.0.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
