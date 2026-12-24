@@ -4,7 +4,8 @@
 **Version:** `v4` (2026-12-24)  
 **Permanent record:** https://mathpreprints.org/PRQHV.DYASZ  
 **Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25607909  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25439183
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25439183  
+**Hexagon Math:** https://hexagonmath.org/2612.06404
 
 ## Abstract
 
